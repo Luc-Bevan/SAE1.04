@@ -1,12 +1,12 @@
-name: Synchroniser les branches PHP 8.3 et 8.2
+name: Synchroniser les branches PHP 8.0 à 8.5
 
 on:
   push:
     branches:
-      - php8.4
+      - php8.6
 
 permissions:
-  contents: write   # indispensable pour pouvoir push avec GITHUB_TOKEN
+  contents: write
 
 jobs:
   build-php-branches:
@@ -15,16 +15,22 @@ jobs:
       fail-fast: false   # une version qui plante n'arrête pas les autres
       matrix:
         include:
-          - php-version: '8.3'
-            branch-name: 'php83'
+          - php-version: '8.0'
+            branch-name: 'php80'
+          - php-version: '8.1'
+            branch-name: 'php81'
           - php-version: '8.2'
             branch-name: 'php82'
-          # Pour ajouter une version, copie un bloc :
-          # - php-version: '8.1'
-          #   branch-name: 'php81'
+          - php-version: '8.3'
+            branch-name: 'php83'
+          - php-version: '8.4'
+            branch-name: 'php84'
+          - php-version: '8.5'
+            branch-name: 'php85'
+          # 8.6 : c'est la branche source (php8.6), donc pas de job
 
     steps:
-      - name: Récupérer le code de php8.4
+      - name: Récupérer le code de php8.6
         uses: actions/checkout@v4
 
       - name: Installer PHP ${{ matrix.php-version }}
@@ -36,7 +42,6 @@ jobs:
       - name: Adapter composer.json pour PHP ${{ matrix.php-version }}
         working-directory: ./SAE1.04
         run: |
-          # Abaisse la contrainte "require.php" si elle existe (ex: ^8.4 bloquerait 8.3)
           jq --arg v ">=${{ matrix.php-version }}" \
              'if .require.php then .require.php = $v else . end' \
              composer.json > composer.tmp && mv composer.tmp composer.json
