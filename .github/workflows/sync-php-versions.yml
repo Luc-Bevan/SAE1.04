@@ -5,19 +5,26 @@ on:
     branches:
       - php8.4
 
+permissions:
+  contents: write   # indispensable pour pouvoir push avec GITHUB_TOKEN
+
 jobs:
   build-php-branches:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false   # une version qui plante n'arrête pas les autres
       matrix:
         include:
           - php-version: '8.3'
             branch-name: 'php83'
           - php-version: '8.2'
             branch-name: 'php82'
+          # Pour ajouter une version, copie un bloc :
+          # - php-version: '8.1'
+          #   branch-name: 'php81'
 
     steps:
-      - name: Récupérer le code de main
+      - name: Récupérer le code de php8.4
         uses: actions/checkout@v4
 
       - name: Installer PHP ${{ matrix.php-version }}
@@ -26,17 +33,22 @@ jobs:
           php-version: ${{ matrix.php-version }}
           tools: composer:v2
 
-      - name: Adapter Composer pour PHP ${{ matrix.php-version }}
+      - name: Adapter composer.json pour PHP ${{ matrix.php-version }}
         working-directory: ./SAE1.04
         run: |
+          # Abaisse la contrainte "require.php" si elle existe (ex: ^8.4 bloquerait 8.3)
+          jq --arg v ">=${{ matrix.php-version }}" \
+             'if .require.php then .require.php = $v else . end' \
+             composer.json > composer.tmp && mv composer.tmp composer.json
+
           composer config platform.php ${{ matrix.php-version }}.0
-          composer update --no-interaction --no-progress
+          composer update --no-interaction --no-progress --no-scripts
 
       - name: Publier sur la branche ${{ matrix.branch-name }}
         run: |
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B ${{ matrix.branch-name }}
-          git add .
-          git commit -m "Auto-update pour PHP ${{ matrix.php-version }}" || exit 0
+          git add SAE1.04
+          git diff --cached --quiet || git commit -m "Auto-update pour PHP ${{ matrix.php-version }}"
           git push -f origin ${{ matrix.branch-name }}
