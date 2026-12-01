@@ -3,7 +3,7 @@ name: Synchroniser les branches PHP 8.3 et 8.2
 on:
   push:
     branches:
-      - main
+      - php8.4
 
 jobs:
   build-php-branches:
