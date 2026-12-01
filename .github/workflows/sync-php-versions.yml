@@ -1,0 +1,37 @@
+name: Synchroniser les branches PHP 8.3 et 8.2
+on:
+push:
+branches:
+  main
+jobs:
+build-php-branches:
+runs-on: ubuntu-latest
+strategy:
+matrix:
+php-version: ['8.3', '8.2']
+include:
+  php-version: '8.3'
+  branch-name: 'php83'
+  php-version: '8.2'
+  branch-name: 'php82'
+steps:
+  name: Récupérer le code de main
+  uses: actions/checkout@v4
+  name: Installer PHP ${{ matrix.php-version }}
+  uses: shivammathur/setup-php@v2
+  with:
+  php-version: ${{ matrix.php-version }}
+  tools: composer:v2
+  name: Adapter Composer pour PHP ${{ matrix.php-version }}
+  working-directory: ./SAE1.04
+  run: |
+  composer config platform.php ${{ matrix.php-version }}.0
+  composer update --no-interaction --no-progress
+  name: Publier sur la branche ${{ matrix.branch-name }}
+  run: |
+  git config user.name "GitHub Actions"
+  git config user.email "actions@github.com"
+  git checkout -B ${{ matrix.branch-name }}
+  git add .
+  git commit -m "Auto-update pour PHP ${{ matrix.php-version }}" || exit 0
+  git push -f origin ${{ matrix.branch-name }}
