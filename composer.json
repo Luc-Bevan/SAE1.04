@@ -1,5 +1,11 @@
 {
     "require": {
-        "monolog/monolog": "^3.13"
+        "monolog/monolog": "^3.13",
+        "php": ">=8.3"
+    },
+    "config": {
+        "plateform": {
+            "php": "8.3.6"
+        }
     }
 }
