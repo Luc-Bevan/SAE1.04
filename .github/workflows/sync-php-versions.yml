@@ -1,4 +1,4 @@
-name: Synchroniser les branches PHP 8.0 à 8.5
+name: Synchroniser les branches PHP 8.1 à 8.5
 
 on:
   push:
@@ -15,8 +15,6 @@ jobs:
       fail-fast: false   # une version qui plante n'arrête pas les autres
       matrix:
         include:
-          - php-version: '8.0'
-            branch-name: 'php80'
           - php-version: '8.1'
             branch-name: 'php81'
           - php-version: '8.2'
@@ -56,13 +54,6 @@ jobs:
             | del(.extra.symfony.require)
             | del(.config.platform)
           ' composer.json > composer.tmp && mv composer.tmp composer.json
-
-          # PHP 8.0 : retirer les paquets qui n'existent pas pour cette version
-          if [ "${{ matrix.php-version }}" = "8.0" ]; then
-            jq '
-              .require |= with_entries(select(.key | test("^symfony/(asset-mapper|stimulus-bundle|ux-.*)$") | not))
-            ' composer.json > composer.tmp && mv composer.tmp composer.json
-          fi
 
           rm -f composer.lock
           composer update --no-interaction --no-progress --no-scripts
