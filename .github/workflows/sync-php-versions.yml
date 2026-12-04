@@ -12,20 +12,19 @@ jobs:
   build-php-branches:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false   # une version qui plante n'arrête pas les autres
+      fail-fast: false
       matrix:
         include:
           - php-version: '8.1'
-            branch-name: 'php81'
+            branch-name: 'php8.1'
           - php-version: '8.2'
-            branch-name: 'php82'
+            branch-name: 'php8.2'
           - php-version: '8.3'
-            branch-name: 'php83'
+            branch-name: 'php8.3'
           - php-version: '8.4'
-            branch-name: 'php84'
+            branch-name: 'php8.4'
           - php-version: '8.5'
-            branch-name: 'php85'
-          # 8.6 : c'est la branche source (php8.6), donc pas de job
+            branch-name: 'php8.5'
 
     steps:
       - name: Récupérer le code de php8.6
