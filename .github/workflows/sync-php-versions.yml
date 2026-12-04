@@ -39,11 +39,14 @@ jobs:
       - name: Adapter composer.json pour PHP ${{ matrix.php-version }}
         working-directory: ./SAE1.04
         run: |
-          # - php : on abaisse la contrainte
+          # - php : ~X.Y.0 => accepte tous les X.Y.z, refuse la version mineure suivante
+          # - config.platform.php : X.Y.0 => Composer résout comme sur le plus petit patch du palier,
+          #   donc le lock est valable pour tous les X.Y.z
+          # - platform-check : désactivé pour ne pas générer vendor/composer/platform_check.php
           # - autres paquets : "*" pour laisser Composer choisir les versions compatibles
           # - extra.symfony.require : retiré, sinon Flex force Symfony 7.4.*
-          # - config.platform : retiré, on utilise le vrai PHP installé
-          jq --arg v ">=${{ matrix.php-version }}" '
+          jq --arg v "~${{ matrix.php-version }}.0" \
+             --arg p "${{ matrix.php-version }}.0" '
             .require |= with_entries(
               if .key == "php" then .value = $v
               elif (.key | test("^(ext|lib)-")) then .
@@ -51,11 +54,18 @@ jobs:
             )
             | if has("require-dev") then ."require-dev" |= with_entries(.value = "*") else . end
             | del(.extra.symfony.require)
-            | del(.config.platform)
+            | .config.platform.php = $p
+            | .config["platform-check"] = false
           ' composer.json > composer.tmp && mv composer.tmp composer.json
 
           rm -f composer.lock
           composer update --no-interaction --no-progress --no-scripts
+
+      - name: Vérifier la compatibilité
+        working-directory: ./SAE1.04
+        run: |
+          composer validate --no-check-publish || true
+          composer show --direct
 
       - name: Publier sur la branche ${{ matrix.branch-name }}
         run: |
