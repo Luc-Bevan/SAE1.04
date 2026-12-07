@@ -14,17 +14,26 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # symfony-version : version de Symfony pour ce palier PHP.
+        #   - 6.4 est la dernière version qui supporte PHP 8.1
+        #   - 7.4 est la dernière version qui supporte PHP 8.2 et 8.3 (Symfony 8 exige PHP 8.4)
+        #   - '' = garder la version de la branche php8.6 (extra.symfony.require)
         include:
           - php-version: '8.1'
             branch-name: 'php8.1'
+            symfony-version: '6.4.*'
           - php-version: '8.2'
             branch-name: 'php8.2'
+            symfony-version: '7.4.*'
           - php-version: '8.3'
             branch-name: 'php8.3'
+            symfony-version: '7.4.*'
           - php-version: '8.4'
             branch-name: 'php8.4'
+            symfony-version: ''
           - php-version: '8.5'
             branch-name: 'php8.5'
+            symfony-version: ''
 
     steps:
       - name: Récupérer le code de php8.6
@@ -38,25 +47,45 @@ jobs:
 
       - name: Adapter composer.json pour PHP ${{ matrix.php-version }}
         working-directory: ./SAE1.04
+        env:
+          PHP_VERSION: ${{ matrix.php-version }}
+          SYMFONY_VERSION: ${{ matrix.symfony-version }}
         run: |
           # - php : ~X.Y.0 => accepte tous les X.Y.z, refuse la version mineure suivante
-          # - config.platform.php : X.Y.0 => Composer résout comme sur le plus petit patch du palier,
-          #   donc le lock est valable pour tous les X.Y.z
+          # - paquets Symfony "cœur" (ceux dont la contrainte vaut extra.symfony.require,
+          #   ex. symfony/console "7.4.*") : remplacés par la version Symfony du palier
+          # - extra.symfony.require : mis à la même version, pour que Flex reste cohérent
+          # - autres paquets (y compris symfony/flex, maker-bundle, ux-*...) : "*"
+          # - replace : on retire les symfony/polyfill-phpXY plus récents que la version PHP
+          #   visée, sinon ces polyfills ne sont jamais installés alors qu'ils sont nécessaires
+          # - config.platform.php : X.Y.0 => le lock est valable pour tous les X.Y.z
           # - platform-check : désactivé pour ne pas générer vendor/composer/platform_check.php
-          # - autres paquets : "*" pour laisser Composer choisir les versions compatibles
-          # - extra.symfony.require : retiré, sinon Flex force Symfony 7.4.*
-          jq --arg v "~${{ matrix.php-version }}.0" \
-             --arg p "${{ matrix.php-version }}.0" '
-            .require |= with_entries(
-              if .key == "php" then .value = $v
-              elif (.key | test("^(ext|lib)-")) then .
-              else .value = "*" end
-            )
-            | if has("require-dev") then ."require-dev" |= with_entries(.value = "*") else . end
-            | del(.extra.symfony.require)
-            | .config.platform.php = $p
+          jq --arg php "~${PHP_VERSION}.0" \
+             --arg platform "${PHP_VERSION}.0" \
+             --arg sf "${SYMFONY_VERSION}" \
+             --argjson pv "${PHP_VERSION/./}" '
+            def adapt($old; $target):
+              with_entries(
+                if .key == "php" then .value = $php
+                elif (.key | test("^(ext|lib)-")) then .
+                elif ($old != "" and (.key | startswith("symfony/")) and .value == $old) then .value = $target
+                else .value = "*" end
+              );
+
+            (.extra.symfony.require // "") as $old
+            | (if $sf == "" then $old else $sf end) as $target
+            | .require |= adapt($old; $target)
+            | if has("require-dev") then ."require-dev" |= adapt($old; $target) else . end
+            | if $target != "" then .extra.symfony.require = $target else . end
+            | if has("replace") then .replace |= with_entries(select(
+                  (.key | test("^symfony/polyfill-php[0-9]+$") | not)
+                  or ((.key | ltrimstr("symfony/polyfill-php") | tonumber) <= $pv)
+              )) else . end
+            | .config.platform.php = $platform
             | .config["platform-check"] = false
           ' composer.json > composer.tmp && mv composer.tmp composer.json
+
+          echo "Symfony visé : $(jq -r '.extra.symfony.require // "?"' composer.json)"
 
           rm -f composer.lock
           composer update --no-interaction --no-progress --no-scripts
@@ -66,6 +95,10 @@ jobs:
         run: |
           composer validate --no-check-publish || true
           composer show --direct
+          # Compile le conteneur Symfony : échoue si la config (recipes, config/packages)
+          # utilise des options qui n'existent pas dans cette version de Symfony.
+          # En cas d'échec, la branche n'est pas écrasée.
+          php bin/console lint:container
 
       - name: Publier sur la branche ${{ matrix.branch-name }}
         run: |
