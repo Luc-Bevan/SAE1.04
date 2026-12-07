@@ -35,4 +35,61 @@ return [
         'version' => '5.3.8',
         'type' => 'css',
     ],
+    '@tsparticles/engine' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/preset-snow' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/engine/browser/Core/Container.js' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/basic' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/palette-snowfall' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/updater-wobble' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/plugin-blend' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/shape-circle' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/plugin-hex-color' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/plugin-hsl-color' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/plugin-move' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/updater-opacity' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/updater-out-modes' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/updater-paint' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/plugin-rgb-color' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/updater-size' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/plugin-blend/browser/BlendPluginInstance.js' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/plugin-move/browser/MovePluginInstance.js' => [
+        'version' => '4.6.0',
+    ],
+    '@tsparticles/animation-utils' => [
+        'version' => '4.6.0',
+    ],
 ];
