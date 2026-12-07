@@ -90,6 +90,29 @@ jobs:
           rm -f composer.lock
           composer update --no-interaction --no-progress --no-scripts
 
+          # "bump-after-update" (activé dans le composer.json de Symfony) a transformé les "*"
+          # en ">=X.Y.Z" (sans borne haute). On les remplace par "^X.Y.Z" pour ne pas accepter
+          # une future version majeure, puis on remet à jour le hash du lock.
+          jq '
+            def caret: with_entries(
+              if (.value | startswith(">=")) then .value = "^" + (.value | ltrimstr(">=")) else . end
+            );
+            .require |= caret
+            | if has("require-dev") then ."require-dev" |= caret else . end
+          ' composer.json > composer.tmp && mv composer.tmp composer.json
+          composer update --lock --no-interaction --no-progress --no-scripts
+
+      - name: Retirer la config propre à Symfony 7.x
+        if: startsWith(matrix.symfony-version, '6.')
+        working-directory: ./SAE1.04
+        run: |
+          # Fichiers ajoutés par les recipes Symfony 7.x, dont les options n'existent pas en 6.4 :
+          # - csrf.yaml (7.2+) : CSRF « stateless » (form.csrf_protection.token_id,
+          #   csrf_protection.stateless_token_ids). Sans ce fichier, la protection CSRF reste
+          #   active en 6.4, dans sa version classique basée sur la session.
+          # - property_info.yaml (7.3+) : property_info.with_constructor_extractor
+          rm -f config/packages/csrf.yaml config/packages/property_info.yaml
+
       - name: Vérifier la compatibilité
         working-directory: ./SAE1.04
         run: |
