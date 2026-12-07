@@ -102,26 +102,60 @@ jobs:
           ' composer.json > composer.tmp && mv composer.tmp composer.json
           composer update --lock --no-interaction --no-progress --no-scripts
 
-      - name: Retirer la config propre à Symfony 7.x
+      - name: Adapter la config et les routes à Symfony 6.4
         if: startsWith(matrix.symfony-version, '6.')
         working-directory: ./SAE1.04
         run: |
           # Fichiers ajoutés par les recipes Symfony 7.x, dont les options n'existent pas en 6.4 :
           # - csrf.yaml (7.2+) : CSRF « stateless » (form.csrf_protection.token_id,
-          #   csrf_protection.stateless_token_ids). Sans ce fichier, la protection CSRF reste
-          #   active en 6.4, dans sa version classique basée sur la session.
+          #   csrf_protection.stateless_token_ids)
+          # - ux_turbo.yaml (7.2+) : csrf_protection.check_header
+          #   => sans ces deux fichiers, la protection CSRF reste active en 6.4,
+          #      dans sa version classique basée sur la session
           # - property_info.yaml (7.3+) : property_info.with_constructor_extractor
-          rm -f config/packages/csrf.yaml config/packages/property_info.yaml
+          rm -f config/packages/csrf.yaml config/packages/ux_turbo.yaml config/packages/property_info.yaml
+
+          # routes.yaml : "resource: routing.controllers" n'existe qu'à partir de 7.4.
+          # On remet la forme 6.4 (chargement des #[Route] depuis src/Controller).
+          sed -i 's#^\([[:space:]]*\)resource: routing\.controllers[[:space:]]*$#\1resource:\n\1    path: ../src/Controller/\n\1    namespace: App\\Controller\n\1type: attribute#' config/routes.yaml
+
+          # Les fichiers de routes errors / wdt / profiler sont en .php depuis 7.3, en .xml en 6.4
+          sed -i 's#\(@FrameworkBundle/Resources/config/routing/errors\)\.php#\1.xml#' config/routes/framework.yaml
+          sed -i 's#\(@WebProfilerBundle/Resources/config/routing/\(wdt\|profiler\)\)\.php#\1.xml#' config/routes/web_profiler.yaml
+
+      - name: Retirer les autoimport absents de assets/controllers.json
+        working-directory: ./SAE1.04
+        run: |
+          # Un "autoimport" vers un fichier qui n'existe pas dans le paquet UX installé fait
+          # planter toutes les pages qui appellent importmap(). Exemple : ux-turbo 2.x (installé
+          # pour PHP 8.1) n'a pas dist/mercure_stream_source_element.js, ajouté en 3.x.
+          [ -f assets/controllers.json ] || exit 0
+          for imp in $(jq -r '[.controllers[][] | (.autoimport // {}) | keys[]] | unique[]' assets/controllers.json); do
+            case "$imp" in
+              @symfony/*/*)
+                pkg=$(echo "$imp" | cut -d/ -f1-2)
+                file=$(echo "$imp" | cut -d/ -f3-)
+                if [ ! -f "vendor/${pkg#@}/assets/$file" ]; then
+                  echo "autoimport retiré (absent de ${pkg#@}) : $imp"
+                  jq --arg imp "$imp" '(.controllers[][] | select(has("autoimport")) | .autoimport) |= del(.[$imp])' \
+                    assets/controllers.json > controllers.tmp && mv controllers.tmp assets/controllers.json
+                fi
+                ;;
+            esac
+          done
 
       - name: Vérifier la compatibilité
         working-directory: ./SAE1.04
         run: |
           composer validate --no-check-publish || true
           composer show --direct
-          # Compile le conteneur Symfony : échoue si la config (recipes, config/packages)
-          # utilise des options qui n'existent pas dans cette version de Symfony.
+          # Chaque commande échoue si quelque chose ne marche pas avec cette version de Symfony.
           # En cas d'échec, la branche n'est pas écrasée.
-          php bin/console lint:container
+          php bin/console lint:container        # config (config/packages)
+          php bin/console debug:router          # routes (routes.yaml, config/routes)
+          php bin/console lint:twig templates   # templates Twig
+          php bin/console importmap:install     # front : télécharge les paquets JS d'importmap.php
+          php bin/console asset-map:compile     # front : compile les assets (imports, controllers.json)
 
       - name: Publier sur la branche ${{ matrix.branch-name }}
         run: |
