@@ -1,0 +1,39 @@
+{
+  "name": "provenance",
+  "displayName": "Provenance du code",
+  "description": "Surligne chaque ligne selon sa provenance : moi, IA ou externe (Bootstrap, Bootswatch, Canva...). Les règles sont dans .vscode/provenance.json.",
+  "version": "1.0.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:**/.vscode/provenance.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "provenance.basculer",
+        "title": "Provenance : afficher / masquer les couleurs"
+      },
+      {
+        "command": "provenance.moi",
+        "title": "Provenance : marquer les lignes sélectionnées comme « moi »"
+      },
+      {
+        "command": "provenance.ia",
+        "title": "Provenance : marquer les lignes sélectionnées comme « IA »"
+      },
+      {
+        "command": "provenance.externe",
+        "title": "Provenance : marquer les lignes sélectionnées comme « externe »"
+      },
+      {
+        "command": "provenance.marquer",
+        "title": "Provenance : marquer la sélection (choisir la couleur)"
+      }
+    ]
+  }
+}

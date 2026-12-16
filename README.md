@@ -60,6 +60,53 @@ Important : le site est dans le dossier `SAE1.04/`, pas à la racine. Le `compos
 - `SAE1.04/public/css/` : Bootswatch et mon CSS
 - `SAE1.04/public/images/` : les photos et captures du portfolio
 
+## Voir qui a écrit quoi (moi, l'IA, Bootswatch...)
+
+J'ai fait une petite extension VS Code qui colore le code selon sa provenance. Elle est dans le dépôt, dans `SAE1.04/.vscode/extension-provenance/`.
+
+| Couleur | Provenance |
+|---------|------------|
+| vert | écrit par moi |
+| orange | écrit par l'IA |
+| bleu | externe : Bootstrap, Bootswatch, Symfony, Canva, Creative Commons... |
+| cyan | CSS Bootswatch que j'ai modifié moi-même |
+| violet | CSS Bootswatch modifié par l'IA |
+
+### Installer l'extension
+
+1. Clonez le dépôt (voir plus haut).
+2. Copiez le dossier de l'extension dans le dossier des extensions de VS Code.
+
+   Sous Windows (PowerShell), depuis la racine du dépôt :
+
+   ```powershell
+   Copy-Item -Recurse SAE1.04\.vscode\extension-provenance "$env:USERPROFILE\.vscode\extensions\local.provenance-1.0.0"
+   ```
+
+   Sous Linux ou macOS :
+
+   ```bash
+   cp -r SAE1.04/.vscode/extension-provenance ~/.vscode/extensions/local.provenance-1.0.0
+   ```
+
+3. Fermez complètement VS Code puis rouvrez-le. L'extension « Provenance du code » doit apparaître dans la liste des extensions installées.
+
+### Utiliser l'extension
+
+1. Ouvrez le dossier du dépôt (ou le dossier `SAE1.04/`) dans VS Code.
+2. Ouvrez un fichier, par exemple `SAE1.04/templates/page/home.html.twig` ou `SAE1.04/public/css/app.css`. Le fond des lignes est coloré.
+3. En passant la souris sur un morceau de code, une bulle indique sa provenance.
+4. La légende des couleurs est en bas à droite, dans la barre d'état. Un clic dessus affiche ou masque les couleurs.
+5. Les couleurs apparaissent aussi dans la barre de défilement, à droite, ce qui permet de voir d'un coup d'œil les parties faites par l'IA dans un long fichier.
+
+Quelques précisions :
+
+- Une ligne qui n'est dans aucune règle compte comme écrite par moi.
+- Les classes Bootstrap (`class="..."`), les attributs `data-bs-*`, `aria-*` et `role` sont colorés en bleu, même au milieu d'une ligne que j'ai écrite : c'est le nom de la classe qui vient de Bootstrap, pas la ligne entière.
+- `public/css/bootstrap.css` est le thème Bootswatch Quartz tel quel, donc tout en bleu.
+
+Toutes les règles sont dans `SAE1.04/.vscode/provenance.json`. Sans VS Code, on peut lire ce fichier directement : pour chaque fichier du site, il liste les lignes ou les morceaux de texte et leur provenance (`moi`, `ia`, `externe`, `bsmoi`, `bsia`).
+
 ## Licence
 
 Le contenu du site (textes, photos, CV) est sous licence Creative Commons BY-NC-ND 4.0.
