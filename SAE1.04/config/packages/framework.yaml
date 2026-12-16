@@ -5,8 +5,7 @@ framework:
     default_locale: 'fr'
     enabled_locales: ['fr', 'en']
 
-    session:
-        isolate_attributes: true
+    session: true
 
 when@test:
     framework:
