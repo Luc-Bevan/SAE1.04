@@ -1,0 +1,264 @@
+colon: ' :'
+
+nav:
+    home: 'Accueil'
+    hobbies: 'Loisirs'
+    cv: 'CV'
+    portfolio: 'Portfolio'
+    inscription: 'Inscription'
+    switch: 'English'
+    switch_title: 'Voir le site en anglais'
+
+footer:
+    rights: 'Tous droits réservés.'
+    licence: 'Contenu sous licence Creative Commons BY-NC-ND 4.0 : toute reproduction ou modification est interdite sans autorisation.'
+    licence_alt: 'Licence Creative Commons BY-NC-ND'
+    credits: 'Images : photos et captures personnelles, visuels de l''association Hackcess. Site réalisé avec Symfony et Bootswatch.'
+
+home:
+    title: 'Accueil'
+    subtitle: 'Étudiant en 1re année - BUT Réseaux et Télécommunications - groupe de TP %group%'
+    presentation: 'Étudiant à l''IUT de Roanne, je m''intéresse surtout aux réseaux et à la cybersécurité : je participe à l''association Hackcess et je m''entraîne sur les challenges Root-Me.'
+    btn_cv: 'Mon CV'
+    btn_portfolio: 'Mon portfolio de compétences'
+    more_title: 'Pour en savoir plus'
+    more_text: 'Envie d''en savoir plus sur moi ? Découvrez mes loisirs, mes passions et mes projets.'
+    more_btn: 'En savoir plus'
+
+hobbies:
+    title: 'Mes loisirs'
+    heading: 'Mes loisirs et passions'
+    lead: 'Ce que j''aime faire en dehors des cours.'
+    photo_missing: 'Photo à ajouter'
+    back: 'Retour à l''accueil'
+    hackcess:
+        title: 'Association Hackcess'
+        text: 'Je participe à Hackcess, une association de cybersécurité. On y échange sur la sécurité informatique et on prépare des événements.'
+    rcc:
+        title: 'Roanne Cyber Challenge (RCC''27)'
+        text: 'Je participe à la préparation du RCC''27, le challenge de cybersécurité organisé par Hackcess. J''ai réalisé sur Canva des visuels de remerciement pour les partenaires.'
+    rootme:
+        title: 'Challenges Root-Me'
+        text: 'Je m''entraîne sur Root-Me : analyse de captures réseau (authentification FTP, Telnet) et craquage de hash. C''est un bon complément aux TP de réseau.'
+    modelisation:
+        title: 'Modélisation 3D'
+        text: 'Je modélise des pièces en 3D avec Autodesk Inventor Professional 2027 : esquisses, extrusions, plans de travail, répétitions circulaires, symétries et congés.'
+
+cv:
+    title: 'CV'
+    dream_job: 'Pentesteur (testeur d''intrusion)'
+    intro: 'Étudiant en BUT Réseaux et Télécoms à Roanne, groupe %group%'
+    availability: 'Disponible les week-ends, les soirs et les jeudis après-midi'
+    education: 'Formations'
+    but_date: 'Depuis sept. 2025'
+    but_title: 'BUT Réseaux et Télécoms'
+    but_place: 'IUT de Roanne'
+    certif_date: 'Sept. 2026'
+    certif_title: 'Certification Cisco : Introduction à la cybersécurité'
+    certif_place: 'Cisco Networking Academy, avec l''IUT de Roanne'
+    bac_date: 'Sept. 2021 - juin 2025'
+    bac_title: 'Baccalauréat général et technologique'
+    experience: 'Expériences professionnelles'
+    job1_date: 'Été 2025 et 2026'
+    job1_title: 'Ouvrier'
+    job1_place: 'Charcuterie Claude Souvignet - Tence'
+    job1_text: 'Production et service client, remise à niveau du site internet de l''entreprise.'
+    job2_date: 'Été 2024'
+    job2_title: 'Ouvrier ébéniste'
+    job2_place: 'Ott-Système - Tence'
+    job2_text: 'Aide à la conception de literies en bois, service client, expositions.'
+    job3_date: '2020'
+    job3_title: 'Stagiaire'
+    job3_place: 'Électroménager Delolme'
+    job3_text: 'Service client, assistant de réparation à domicile.'
+    skills: 'Compétences'
+    tech: 'Informatique et réseaux'
+    tech1: 'Réseau local : adressage IPv4, VLAN, switchs Cisco'
+    tech2: 'Cisco Packet Tracer, Wireshark, Scapy'
+    tech3: 'Linux (Ubuntu Server, netplan), VirtualBox'
+    tech4: 'Câblage cuivre et tests au Fluke CableIQ'
+    tech5: 'Python, C, Arduino / ESP32'
+    tech6: 'HTML, CSS, Symfony, Twig, Bootstrap'
+    know_how: 'Savoir-faire'
+    know_how1: 'Service client'
+    know_how2: 'Mise en rayon'
+    know_how3: 'Électronique avancée'
+    soft: 'Savoir-être'
+    soft1: 'Sociable, communication, écoute'
+    soft2: 'Empathie, esprit d''équipe'
+    soft3: 'Adaptabilité, éthique'
+    other: 'Autre'
+    other1: 'Titulaire du permis B'
+    other2: 'Bilingue anglais - français'
+    keep: 'Envie de garder mon CV ?'
+    download: 'Télécharger (PDF ou Word)'
+
+inscription:
+    title: 'Inscription'
+    lead: 'Inscrivez-vous pour télécharger mon CV en PDF ou en Word.'
+    registered_as: 'Vous êtes inscrit(e) en tant que'
+    download_pdf: 'Télécharger mon CV (PDF)'
+    download_word: 'Télécharger mon CV (Word)'
+    pdf_note: 'Le PDF est en français. Le fichier Word est dans la langue du site.'
+    privacy: 'Aucune donnée n''est enregistrée : votre inscription est seulement gardée le temps de votre visite.'
+
+form:
+    nom: 'Nom'
+    prenom: 'Prénom'
+    email: 'Adresse e-mail'
+    entreprise: 'Entreprise (facultatif)'
+    submit: 'S''inscrire'
+    nom_vide: 'Le nom est obligatoire.'
+    prenom_vide: 'Le prénom est obligatoire.'
+    email_vide: 'L''e-mail est obligatoire.'
+    email_invalide: 'L''e-mail n''est pas valide.'
+
+flash:
+    thanks: 'Merci %prenom%, vous pouvez maintenant télécharger mon CV.'
+    register_first: 'Inscrivez-vous pour télécharger mon CV.'
+
+portfolio:
+    title: 'E-portfolio'
+    heading: 'Mon E-portfolio de compétences'
+    lead: 'BUT Réseaux et Télécommunications - 1re année'
+    intro: 'Pour chaque apprentissage critique, je présente les ressources et SAE où je l''ai travaillé, mon auto-évaluation (de 1 à 4), une preuve de ce que j''ai réalisé et mon analyse réflexive.'
+    level1: 'Niveau 1'
+    average: 'Auto-évaluation moyenne'
+    evaluated: '%count% AC évalués sur %total%'
+    resources: 'Ressources / SAE'
+    to_complete: 'À compléter'
+    self_eval: 'Auto-évaluation'
+    not_evaluated: 'pas encore évalué'
+    proof: 'Preuve'
+    see_online: 'Voir la preuve en ligne'
+    analysis: 'Analyse réflexive'
+
+competences:
+    RT1:
+        titre: 'Administrer les réseaux et l''Internet'
+        niveau: 'Assister l''administrateur du réseau'
+    RT2:
+        titre: 'Connecter les entreprises et les usagers'
+        niveau: 'Découvrir les transmissions et la ToIP'
+    RT3:
+        titre: 'Créer des outils et des applications informatiques pour les R&T'
+        niveau: 'S''intégrer dans un service informatique'
+
+    AC11_01:
+        titre: 'Maîtriser les lois fondamentales de l''électricité afin d''intervenir sur des équipements de réseaux et télécommunications'
+        justification: 'Bases acquises en R1.04 (mesures, lois de l''électricité), mais résultats moyens au QCM : je dois encore consolider.'
+        preuve_titre: 'TP1 R1.04 : mesures de tensions et de courants continus'
+        preuve_texte: 'Prise en main du matériel de mesure (alimentation ALS 6MC, multimètre FI 2803 MT) : branchement d''un voltmètre et d''un ampèremètre, réglage d''une alimentation à 13,5 V / 0,5 A, mesure des sorties de l''alimentation, code couleur des résistances et montage d''un diviseur de tension sur plaque d''essai. En TD, étude des risques électriques (contacts directs et indirects, PoE).'
+        analyse: 'Ce TP m''a appris à brancher correctement un voltmètre (en parallèle) et un ampèremètre (en série), et à lire le code couleur d''une résistance. Mes résultats en R1.04 restent moyens : je dois revoir les lois de base (loi d''Ohm, diviseur de tension) avec des exercices réguliers. La partie sur les risques électriques m''a fait comprendre pourquoi il faut couper l''alimentation avant d''intervenir sur un équipement.'
+
+    AC11_02:
+        titre: 'Comprendre l''architecture et les fondements des systèmes numériques, les principes du codage de l''information, des communications et de l''Internet'
+        justification: 'Certification Cisco obtenue et très bons résultats en SAE1.01 et en R1.01 (codage binaire, adressage, TCP).'
+        preuve_titre: 'Certificat Cisco Networking Academy : Introduction à la cybersécurité (9 septembre 2026)'
+        preuve_texte: 'Cisco Networking Academy propose en ligne un cursus sur les notions de base de la cybersécurité, notamment la prévention. Pendant la SAE1.01, j''ai suivi ce cursus puis réussi le test final pour obtenir la certification. Nous avons ensuite regroupé les idées essentielles dans une diapositive, présentée à l''oral en groupe. En TP, j''ai aussi décodé une trame ARP champ par champ, construit un paquet IP / ICMP avec Scapy, et comparé dans Wireshark une session Telnet (en clair) et une session SSH (chiffrée).'
+        analyse: 'Cette SAE m''a mis à jour sur certaines normes actuelles de la cybersécurité. Elle m''a aussi permis de travailler en groupe et de travailler mon oral. À l''avenir, repasser cette certification régulièrement peut être intéressant pour rester à jour. La comparaison Telnet / SSH dans Wireshark m''a montré concrètement pourquoi un protocole chiffré est indispensable : en Telnet, le mot de passe se lit directement dans la capture.'
+
+    AC11_03:
+        titre: 'Configurer les fonctions de base du réseau local'
+        justification: 'Très bons résultats en R1.01 sur l''adressage et la configuration IP. R1.03 (équipements actifs) n''est pas encore évalué.'
+        preuve_titre: 'TD1 R1.01b : adressage IPv4'
+        preuve_texte: 'Conversions binaire / décimal, classes d''adresses A, B, C, calcul de l''adresse réseau avec le masque par défaut, et vérification des adresses utilisables par un hôte (adresse réseau, broadcast, loopback 127.x.x.x, adresses réservées). Calcul du nombre de réseaux et de machines possibles par classe (2^n - 2). En TD2, lecture d''une configuration avec ipconfig /all : DHCP activé ou non, adresse MAC, adresse IP, passerelle, serveurs DNS et DHCP. Sur Packet Tracer, montage d''un réseau de 4 PC autour d''un switch 2960, adressage statique en 10.0.0.0/8 et tests de ping. Sur un switch Cisco, création de VLAN (show vlan brief) et adressage de l''interface VLAN 3.'
+        analyse: 'Passer de la théorie (adressage IPv4 en TD) à la pratique sur Packet Tracer, puis sur un vrai switch Cisco, m''a aidé à comprendre à quoi servent le masque et les VLAN. Je suis à l''aise avec l''adressage, mais je dois encore retenir les commandes Cisco (modes de configuration, interfaces, VLAN) sans regarder mes notes. La ressource R1.03 me permettra d''aller plus loin sur les équipements actifs.'
+
+    AC11_04:
+        titre: 'Maîtriser les rôles et les principes fondamentaux des systèmes d''exploitation afin d''interagir avec ceux-ci pour la configuration et l''administration des réseaux et services fournis'
+        justification: 'Bons résultats en R1.08 sous Linux, mais mon partiel de TP montre que je dois gagner en autonomie.'
+        preuve_titre: 'TP2 R1.08 : commandes Linux et gestion des paquets'
+        preuve_texte: 'Manipulation des fichiers en ligne de commande sous Linux : jokers (ls /usr/include/[abc]*.h), copie et suppression (cp -r, rm -r, rmdir), recherche avec find (par nom, taille, date, avec -exec). Gestion des paquets avec apt (update, upgrade, install, autoremove, clean) et consultation de la configuration réseau avec ip a. Sur une VM Ubuntu Server, configuration de deux interfaces réseau dans le fichier netplan (une en DHCP, une en adresse statique).'
+        analyse: 'J''ai gagné en aisance avec le terminal Linux et la gestion des paquets, et la configuration de netplan m''a montré comment un système gère ses interfaces réseau. Mon partiel de TP m''a montré que je perds du temps quand je n''ai pas mes notes. Je vais donc refaire les TP seul sur ma machine virtuelle pour retenir les commandes et leurs options.'
+
+    AC11_05:
+        titre: 'Savoir identifier les dysfonctionnements du réseau local'
+        justification: 'Je sais repérer une erreur de configuration (adresse, masque, passerelle) en TD. Il me manque la pratique sur un vrai réseau en panne.'
+        preuve_titre: 'TD2 R1.01b : vérification de connectivité et de configuration'
+        preuve_texte: 'Analyse de résultats de la commande ipconfig /all pour trouver les erreurs de configuration d''un poste (adresse de serveur avec un octet à 260, masque incohérent avec la classe). Lecture d''une table de routage (route print) pour expliquer pourquoi un poste n''atteint pas un serveur distant : passerelle configurée sur une adresse de broadcast. Sur Packet Tracer, observation des échanges ARP puis ICMP en mode simulation, lecture de la table ARP (arp -a, arp -d) et analyse d''un ping dont la première requête échoue (Request timed out).'
+        analyse: 'J''ai appris une méthode pour chercher une panne : vérifier d''abord la configuration du poste (adresse, masque, passerelle), puis la connectivité avec ping, puis la table ARP et la table de routage. Le mode simulation de Packet Tracer m''a montré pourquoi le premier ping peut échouer : le poste doit d''abord trouver l''adresse MAC avec ARP. Il me manque encore de la pratique sur un vrai réseau en panne, où l''erreur n''est pas donnée dans l''énoncé.'
+
+    AC11_06:
+        titre: 'Installer un poste client, expliquer la procédure mise en place'
+        justification: 'Installation et configuration d''une VM Linux réussies, avec d''excellents résultats en R1.08 (DM, Gameshell, contrôle de TP).'
+        preuve_titre: 'TD1 et TD2 R1.08 : installation et configuration d''une machine virtuelle Linux'
+        preuve_texte: 'Installation d''une VM Linux (GNOME) sous VirtualBox, mise à jour du système (apt update puis apt upgrade), installation des VirtualBox Guest Additions, montage d''un dossier partagé avec la machine hôte (mount -t vboxsf) et installation d''extensions GNOME Shell. Procédure documentée commande par commande dans mes notes. J''ai aussi créé une VM Ubuntu Server (linux_server) avec deux cartes réseau.'
+        analyse: 'C''est l''apprentissage où je me sens le plus autonome : je sais refaire l''installation et l''expliquer, car je l''ai notée commande par commande. Créer une deuxième VM (Ubuntu Server avec deux cartes réseau) m''a montré la différence entre un poste client avec interface graphique et un serveur. Pour progresser, je veux installer d''autres systèmes, par exemple Windows Server.'
+
+    AC12_01:
+        titre: 'Mesurer et analyser les signaux'
+        justification: 'J''ai pris en main les appareils de mesure en R1.04, mais mes résultats sont moyens et R1.13 n''est pas encore évalué.'
+        preuve_titre: 'TP1 R1.04 : utilisation des appareils de mesure'
+        preuve_texte: 'Identification et utilisation des quatre appareils du laboratoire : alimentation ALS 6MC, multimètre FI 2803 MT, générateur basse fréquence (GBF) et oscilloscope Tektronix TDS 2012B. Mesure des tensions des différentes sorties de l''alimentation et tracé de la caractéristique U = f(I). J''ai aussi câblé un capteur DHT22 sur un ESP32 et relevé les mesures d''humidité et de température.'
+        analyse: 'J''ai découvert les appareils du laboratoire, en particulier l''oscilloscope et le GBF, que je n''avais jamais utilisés. Le montage ESP32 avec un capteur DHT22 m''a montré qu''on peut aussi mesurer avec un capteur et un microcontrôleur, puis lire les valeurs à distance. Mes résultats sont moyens : je dois m''entraîner à régler l''oscilloscope (calibres, base de temps) plus vite.'
+
+    AC12_02:
+        titre: 'Caractériser des systèmes de transmissions élémentaires et découvrir la modélisation mathématique de leur fonctionnement'
+        justification: 'Notions de base sur les supports en R1.05, résultats moyens. Les maths du signal et des transmissions (R1.13, R1.14) ne sont pas encore évaluées.'
+        preuve_titre: 'TD1 R1.05 : comparaison cuivre / fibre optique'
+        preuve_texte: 'Comparaison des deux supports (principe, multiplexage FDM / WDM, atténuation, sensibilité aux perturbations), pertes exprimées en dB (environ 0,3 dB/km pour la fibre, moins de 0,04 dB par soudure, environ 0,3 dB par connecteur), vitesse de propagation (environ 200 000 km/s) et longueurs d''onde de test (1310 et 1550 nm). En R1.14, trigonométrie (radians, cos et sin) utile à la modélisation des signaux.'
+        analyse: 'Ce TD m''a fait comprendre pourquoi la fibre remplace le cuivre sur les longues distances : atténuation plus faible et insensibilité aux perturbations. Le calcul des pertes en dB reste une difficulté pour moi, je dois refaire des exercices de bilan de liaison. Les cours de maths du signal (R1.13, R1.14) devraient m''aider à mieux modéliser les transmissions.'
+
+    AC12_03:
+        titre: 'Déployer des supports de transmission'
+        justification: 'TP fibre optique en R1.05 avec des résultats moyens : je dois refaire la procédure pour être autonome.'
+        preuve_titre: 'R1.05 : câblage cuivre et soudure de fibre optique'
+        preuve_texte: 'TP câblage cuivre (photos) : raccordement de deux prises murales Legrand (A2 et RE2) au panneau de brassage de la baie, brassage vers un switch Cisco Catalyst 2950, puis validation au testeur Fluke CableIQ (schéma des paires correct, 4 paires entre 8,4 et 8,7 m, lien qualifié 1000BASE-T). TP fibre : raccordement d''une fibre sur un pigtail SC-APC (dénudage sur 3 cm, nettoyage à l''alcool isopropylique, clivage, soudure par fusion, perte visée inférieure à 0,04 dB).'
+        analyse: 'Le TP de câblage cuivre m''a permis de suivre toute la chaîne : prise murale, panneau de brassage, switch, puis validation au testeur. Le résultat du CableIQ (paires correctes, lien 1000BASE-T) m''a montré qu''un câblage se valide toujours par une mesure, pas seulement à l''œil. La soudure de fibre demande plus de précision : je dois refaire la procédure pour être autonome.'
+
+    AC12_04:
+        titre: 'Connecter les systèmes de ToIP'
+        justification: ''
+        preuve_titre: ''
+        preuve_texte: ''
+        analyse: 'Je n''ai pas encore travaillé la téléphonie sur IP ce semestre. Je compléterai cet apprentissage quand nous l''aborderons en cours.'
+
+    AC12_05:
+        titre: 'Communiquer avec un tiers (client, collaborateur...) et adapter son discours et sa langue à son interlocuteur'
+        justification: 'Soutenance de la SAE1.01 très bien réussie et rôle de délégué suppléant. L''anglais (R1.10) n''est pas encore évalué.'
+        preuve_titre: 'SAE1.01 : présentation orale en groupe sur la cybersécurité'
+        preuve_texte: 'Après la certification Cisco, nous avons résumé les idées essentielles de la cybersécurité dans une diapositive, puis nous l''avons présentée à l''oral en groupe. En R1.11, travail sur les intentions d''un visuel (informer, convaincre, alerter, expliquer...), le choix des typographies et la mise en page.'
+        analyse: 'La présentation de la SAE1.01 m''a appris à résumer un sujet technique en quelques idées claires pour un public. Mon rôle de délégué suppléant m''amène aussi à échanger avec les enseignants et les autres étudiants, avec un discours adapté à chacun. Je veux maintenant travailler mon anglais technique, pour présenter mon travail dans les deux langues, comme sur ce site.'
+
+    AC13_01:
+        titre: 'Utiliser un système informatique et ses outils'
+        justification: 'Très à l''aise avec le terminal et les outils (Gameshell, R1.08). Je prends mes notes dans Obsidian, sauvegardées avec Git.'
+        preuve_titre: 'R1.08 : terminal Linux, machines virtuelles et Git'
+        preuve_texte: 'Travail en ligne de commande sous Linux pendant les TP de R1.08 et le Gameshell, gestion de plusieurs machines virtuelles sous VirtualBox (poste client GNOME et Ubuntu Server). Je prends mes notes de cours dans Obsidian, avec une sauvegarde automatique par Git.'
+        analyse: 'Je suis à l''aise avec le terminal et les outils, grâce au Gameshell et aux TP de R1.08. Prendre mes notes dans Obsidian avec une sauvegarde Git m''oblige à bien organiser mes fichiers et me protège contre la perte de données. Je veux maintenant automatiser davantage de tâches répétitives avec des scripts.'
+
+    AC13_02:
+        titre: 'Lire, exécuter, corriger et modifier un programme'
+        justification: 'Je lis et corrige des programmes Python simples en TD, mais R1.07 n''est pas encore évalué.'
+        preuve_titre: 'TD1 R1.07 : lecture et correction de programmes Python'
+        preuve_texte: 'Exécution pas à pas de programmes avec Python Tutor et correction de fonctions, par exemple une fonction qui affichait son résultat au lieu de le renvoyer. Lecture des messages d''erreur à l''exécution : programme C non compilé (calculatrice.exe introuvable) et FileNotFoundError en Python sur le TD iCalendar.'
+        analyse: 'J''ai appris à lire un message d''erreur au lieu de modifier le code au hasard : la FileNotFoundError venait d''un mauvais chemin de fichier, et l''erreur sur calculatrice.exe d''un programme C qui n''était pas encore compilé. Python Tutor m''a aidé à suivre l''exécution ligne par ligne. Je dois encore progresser en algorithmique avant l''évaluation de R1.07.'
+
+    AC13_03:
+        titre: 'Traduire un algorithme, dans un langage et pour un environnement donné'
+        justification: 'J''écris des fonctions Python simples et spécifiées, mais R1.07 n''est pas encore évalué.'
+        preuve_titre: 'R1.07 et TP : un algorithme en Python, en C et sur Arduino'
+        preuve_texte: 'Traduction d''algorithmes en fonctions Python typées, avec une docstring qui décrit les sorties et les post-conditions. Programme de calculatrice en C, et programme Arduino qui lit un clavier matriciel et affiche la touche sur un écran OLED, avec un watchdog qui redémarre la carte en cas de blocage.'
+        analyse: 'Écrire le même type d''algorithme en Python, en C et pour Arduino m''a montré que la logique reste la même, mais que chaque environnement a ses contraintes : types, compilation, matériel. Spécifier une fonction avant de la coder (types, docstring) m''aide à éviter des erreurs. Je dois m''entraîner sur des algorithmes plus longs.'
+
+    AC13_04:
+        titre: 'Connaître l''architecture et les technologies d''un site Web'
+        justification: 'Très bons résultats en R1.09 (QCM HTML/CSS et DS de TP) et réalisation de ce site avec Symfony.'
+        preuve_titre: 'Ce site E-portfolio, réalisé avec Symfony et Bootstrap'
+        preuve_texte: 'En R1.09 : modèle client-serveur, rôle du DNS, requête HTTP, décomposition d''une URL (protocole, domaine, port, chemin) et inspection du code d''une page. En SAE1.04 : ce site, avec des routes et un contrôleur Symfony, des templates Twig qui héritent d''un gabarit commun, le thème Bootswatch Quartz et une version anglaise (composant Translation). Sur Packet Tracer, mise en place d''un serveur Web et d''un serveur DNS (www.tpreseau.fr), puis accès à la page depuis un PC. Réalisation d''une page HTML / CSS inspectée avec les outils de développement.'
+        analyse: 'Construire ce site avec Symfony m''a fait comprendre le rôle de chaque partie : les routes, le contrôleur, les templates Twig et les fichiers de traduction. Le TP Packet Tracer avec un serveur Web et un serveur DNS m''a montré ce qui se passe sur le réseau quand on tape une adresse. Je veux maintenant apprendre à mettre un site en ligne sur un vrai serveur.'
+
+    AC13_05:
+        titre: 'Choisir les mécanismes de gestion de données adaptés au développement de l''outil et argumenter ses choix'
+        justification: 'J''ai fait un choix argumenté pour ce site (session plutôt que base de données), mais R1.07 et la SAE1.05 ne sont pas encore évalués.'
+        preuve_titre: 'SAE1.04 : formulaire d''inscription sans base de données'
+        preuve_texte: 'Le formulaire d''inscription de ce site n''enregistre rien en base de données : l''inscription est gardée dans la session du visiteur, le temps de sa visite. Ce choix suffit pour débloquer le téléchargement du CV, et il évite de stocker des données personnelles. Le CV PDF est rangé hors du dossier public, pour qu''on ne puisse pas le télécharger sans s''inscrire.'
+        analyse: 'Pour ce site, j''ai choisi de ne pas utiliser de base de données : la session suffit pour le formulaire et évite de stocker des données personnelles. Ce choix m''a fait réfléchir au RGPD et à la sécurité, par exemple en rangeant le CV hors du dossier public. Pour un projet plus grand, je devrai apprendre à concevoir une vraie base de données.'
+
+    AC13_06:
+        titre: 'S''intégrer dans un environnement propice au développement et au travail collaboratif'
+        justification: 'Travail en équipe en R1.15 et usage de Git, mais la gestion de projet n''est pas encore évaluée.'
+        preuve_titre: 'R1.15 : travail d''équipe et pilotage de projet'
+        preuve_texte: 'TD2 : répartition des rôles dans l''équipe (pilote, gardien du temps, secrétaire, porte-parole), planning des tâches avec durées, prédécesseurs et responsables, et matrice RACI. TD3 (cas « Forum R&T Connect ») : diagnostic à J-7 (budget engagé à 84 %, dépassement prévu de 8 %), tableau de bord à 5 indicateurs, actions correctives et flash report.'
+        analyse: 'Les TD de R1.15 m''ont montré qu''un projet avance mieux quand chacun a un rôle clair et que le planning est suivi. Le cas du Forum R&T Connect m''a appris à repérer tôt un dépassement de budget grâce à des indicateurs. Je veux maintenant utiliser Git dans les projets de groupe, pas seulement pour mes notes.'

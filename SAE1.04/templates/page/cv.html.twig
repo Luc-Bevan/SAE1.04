@@ -1,0 +1,110 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'cv.title'|trans }} - {{ owner.firstname }} {{ owner.lastname }}{% endblock %}
+
+{% block body %}
+<div class="container py-5 text-start">
+
+    <header class="card mb-4 text-center">
+        <div class="card-body">
+            <h1 class="display-6 mb-1">{{ owner.firstname }} {{ owner.lastname }}</h1>
+            <p class="lead mb-2">{{ 'cv.dream_job'|trans }}</p>
+            <p class="mb-0 small">
+                {{ owner.email }} - {{ 'cv.intro'|trans({'%group%': owner.group}) }}<br>
+                {{ 'cv.availability'|trans }}
+            </p>
+        </div>
+    </header>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+
+            <section class="card mb-4">
+                <div class="card-header"><h2 class="h4 mb-0">{{ 'cv.education'|trans }}</h2></div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <span class="badge bg-info">{{ 'cv.but_date'|trans }}</span>
+                        <h3 class="h5 mt-1 mb-0">{{ 'cv.but_title'|trans }}</h3>
+                        <p class="mb-0"><em>{{ 'cv.but_place'|trans }}</em></p>
+                    </div>
+                    <div class="mb-3">
+                        <span class="badge bg-info">{{ 'cv.certif_date'|trans }}</span>
+                        <h3 class="h5 mt-1 mb-0">{{ 'cv.certif_title'|trans }}</h3>
+                        <p class="mb-0"><em>{{ 'cv.certif_place'|trans }}</em></p>
+                    </div>
+                    <div class="mb-0">
+                        <span class="badge bg-info">{{ 'cv.bac_date'|trans }}</span>
+                        <h3 class="h5 mt-1 mb-0">{{ 'cv.bac_title'|trans }}</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card mb-4">
+                <div class="card-header"><h2 class="h4 mb-0">{{ 'cv.experience'|trans }}</h2></div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <span class="badge bg-info">{{ 'cv.job1_date'|trans }}</span>
+                        <h3 class="h5 mt-1 mb-0">{{ 'cv.job1_title'|trans }}</h3>
+                        <p class="mb-0"><em>{{ 'cv.job1_place'|trans }}</em></p>
+                        <p class="mb-0">{{ 'cv.job1_text'|trans }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <span class="badge bg-info">{{ 'cv.job2_date'|trans }}</span>
+                        <h3 class="h5 mt-1 mb-0">{{ 'cv.job2_title'|trans }}</h3>
+                        <p class="mb-0"><em>{{ 'cv.job2_place'|trans }}</em></p>
+                        <p class="mb-0">{{ 'cv.job2_text'|trans }}</p>
+                    </div>
+                    <div class="mb-0">
+                        <span class="badge bg-info">{{ 'cv.job3_date'|trans }}</span>
+                        <h3 class="h5 mt-1 mb-0">{{ 'cv.job3_title'|trans }}</h3>
+                        <p class="mb-0"><em>{{ 'cv.job3_place'|trans }}</em></p>
+                        <p class="mb-0">{{ 'cv.job3_text'|trans }}</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-4">
+            <section class="card mb-4">
+                <div class="card-header"><h2 class="h4 mb-0">{{ 'cv.skills'|trans }}</h2></div>
+                <div class="card-body">
+                    <h3 class="h6 mt-2">{{ 'cv.tech'|trans }}</h3>
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for i in 1..6 %}
+                            <li class="list-group-item">{{ ('cv.tech' ~ i)|trans }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3 class="h6 mt-2">{{ 'cv.know_how'|trans }}</h3>
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for i in 1..3 %}
+                            <li class="list-group-item">{{ ('cv.know_how' ~ i)|trans }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3 class="h6 mt-2">{{ 'cv.soft'|trans }}</h3>
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for i in 1..3 %}
+                            <li class="list-group-item">{{ ('cv.soft' ~ i)|trans }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h3 class="h6 mt-2">{{ 'cv.other'|trans }}</h3>
+                    <ul class="list-group list-group-flush mb-0">
+                        {% for i in 1..2 %}
+                            <li class="list-group-item">{{ ('cv.other' ~ i)|trans }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+
+            <div class="card">
+                <div class="card-body text-center">
+                    <p class="mb-2">{{ 'cv.keep'|trans }}</p>
+                    <a href="{{ path('app_inscription') }}" class="btn btn-primary">{{ 'cv.download'|trans }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

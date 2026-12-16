@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'inscription.title'|trans }} - {{ owner.firstname }} {{ owner.lastname }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-2">{{ 'inscription.title'|trans }}</h1>
+    <p class="lead mb-4">{{ 'inscription.lead'|trans }}</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }}">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+
+            <div class="card text-start">
+                <div class="card-body">
+                    {% if inscrit %}
+                        <p>{{ 'inscription.registered_as'|trans }} <strong>{{ inscrit.prenom }} {{ inscrit.nom }}</strong>.</p>
+                        <a href="{{ path('app_cv_pdf') }}" class="btn btn-success m-1">{{ 'inscription.download_pdf'|trans }}</a>
+                        <a href="{{ path('app_cv_word') }}" class="btn btn-primary m-1">{{ 'inscription.download_word'|trans }}</a>
+                        <p class="small mt-2 mb-0">{{ 'inscription.pdf_note'|trans }}</p>
+                    {% else %}
+                        {{ form(form) }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <p class="small mt-3">{{ 'inscription.privacy'|trans }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

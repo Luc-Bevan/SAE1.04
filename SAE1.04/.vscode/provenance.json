@@ -1,0 +1,435 @@
+{
+  "couleurs": {
+    "moi": "rgba(46, 160, 67, 0.20)",
+    "ia": "rgba(240, 140, 0, 0.24)",
+    "externe": "rgba(56, 139, 253, 0.22)",
+    "bsmoi": "rgba(0, 200, 200, 0.28)",
+    "bsia": "rgba(190, 80, 255, 0.28)"
+  },
+  "defaut": "moi",
+  "auto": [
+    {
+      "type": "externe",
+      "segment": true,
+      "regex": "class=\"[^\"]*\""
+    },
+    {
+      "type": "externe",
+      "segment": true,
+      "regex": "'class' => '[^']*'"
+    },
+    {
+      "type": "externe",
+      "segment": true,
+      "regex": "data-bs-[\\w-]+=\"[^\"]*\""
+    },
+    {
+      "type": "externe",
+      "segment": true,
+      "regex": "(aria-[\\w-]+|role)=\"[^\"]*\""
+    },
+    {
+      "type": "externe",
+      "regex": "canva\\.link"
+    },
+    {
+      "type": "externe",
+      "regex": "bootstrap\\.bundle|bootstrap_5_layout"
+    },
+    {
+      "type": "externe",
+      "regex": "creativecommons\\.org|licensebuttons\\.net"
+    }
+  ],
+  "fichiers": {
+    "public/css/bootstrap.css": [
+      {
+        "type": "externe",
+        "tout": true
+      }
+    ],
+    "public/css/app.css": [
+      {
+        "type": "bsmoi",
+        "tout": true
+      },
+      {
+        "type": "ia",
+        "texte": [
+          " !important"
+        ],
+        "segment": true
+      }
+    ],
+    "public/js/app.js": [
+      {
+        "type": "ia",
+        "tout": true
+      }
+    ],
+    "public/index.php": [
+      {
+        "type": "externe",
+        "tout": true
+      }
+    ],
+    "src/Kernel.php": [
+      {
+        "type": "externe",
+        "tout": true
+      }
+    ],
+    "src/Service/CvWord.php": [
+      {
+        "type": "ia",
+        "tout": true
+      }
+    ],
+    "src/Controller/PageController.php": [
+      {
+        "type": "ia",
+        "texte": [
+          "use App\\Form\\InscriptionType;",
+          "use App\\Service\\CvWord;",
+          "BinaryFileResponse;",
+          "HeaderUtils;",
+          "ResponseHeaderBag;",
+          "TranslatorInterface"
+        ]
+      },
+      {
+        "type": "ia",
+        "debut": "#[Route('/inscription'",
+        "fin": "^    }$"
+      },
+      {
+        "type": "ia",
+        "debut": "#[Route('/cv/pdf'",
+        "fin": "^    }$"
+      },
+      {
+        "type": "ia",
+        "debut": "#[Route('/cv/word'",
+        "fin": "^    }$"
+      }
+    ],
+    "src/Form/InscriptionType.php": [
+      {
+        "type": "ia",
+        "tout": true
+      }
+    ],
+    "templates/base.html.twig": [
+      {
+        "type": "externe",
+        "texte": [
+          "<meta charset",
+          "<meta name=\"viewport\"",
+          "<link rel=\"icon\""
+        ]
+      },
+      {
+        "type": "externe",
+        "debut": "{% block stylesheets %}",
+        "fin": "endblock"
+      },
+      {
+        "type": "externe",
+        "debut": "{% block javascripts %}",
+        "fin": "endblock"
+      },
+      {
+        "type": "externe",
+        "debut": "{% set frankenphp_hot_reload",
+        "fin": "endif"
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "split('.')",
+          "{% set autre_langue",
+          "_locale: autre_langue",
+          "{{ autre_langue|upper }}",
+          "app.request.locale",
+          "|date(\"U\")",
+          "? 'active'"
+        ]
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "?:",
+          "owner.",
+          "|date("
+        ],
+        "regex": [
+          "\\)\\|trans",
+          "\\|trans\\("
+        ]
+      },
+      {
+        "type": "bsia",
+        "segment": true,
+        "texte": [
+          "bg-dark bg-opacity-50",
+          "data-bs-theme=\"dark\""
+        ]
+      }
+    ],
+    "templates/page/home.html.twig": [
+      {
+        "type": "ia",
+        "texte": [
+          "'%group%'"
+        ]
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "?:",
+          "owner.",
+          "|date("
+        ],
+        "regex": [
+          "\\)\\|trans",
+          "\\|trans\\("
+        ]
+      }
+    ],
+    "templates/page/hobbies.html.twig": [
+      {
+        "type": "ia",
+        "debut": "{% set hobbies = [",
+        "fin": "\\] %}"
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "('hobbies.' ~ hobby.cle"
+        ]
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "?:",
+          "owner.",
+          "|date("
+        ],
+        "regex": [
+          "\\)\\|trans",
+          "\\|trans\\("
+        ]
+      },
+      {
+        "type": "bsia",
+        "segment": true,
+        "texte": [
+          "bg-secondary bg-opacity-25"
+        ]
+      }
+    ],
+    "templates/page/cv.html.twig": [
+      {
+        "type": "ia",
+        "regex": [
+          "\\('cv\\.\\w+' ~ i\\)",
+          "'%group%'",
+          "\\{% for i in"
+        ]
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "?:",
+          "owner.",
+          "|date("
+        ],
+        "regex": [
+          "\\)\\|trans",
+          "\\|trans\\("
+        ]
+      }
+    ],
+    "templates/page/inscription.html.twig": [
+      {
+        "type": "ia",
+        "debut": "{% for type, messages in app.flashes %}",
+        "fin": "^            {% endfor %}"
+      },
+      {
+        "type": "ia",
+        "debut": "{% if inscrit %}",
+        "fin": "{% endif %}"
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "?:",
+          "owner.",
+          "|date("
+        ],
+        "regex": [
+          "\\)\\|trans",
+          "\\|trans\\("
+        ]
+      },
+      {
+        "type": "externe",
+        "texte": [
+          "{{ form(form) }}"
+        ]
+      }
+    ],
+    "templates/page/portfolio.html.twig": [
+      {
+        "type": "ia",
+        "debut": "{% set competences = [",
+        "fin": "^\\] %}"
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "{% set largeurs",
+          "{% set id = ",
+          "{% set cle = ",
+          "(cle ~ '",
+          "'colon'|trans",
+          "('competences.' ~",
+          "largeurs[ac.niveau]"
+        ]
+      },
+      {
+        "type": "ia",
+        "debut": "{% set notes = ",
+        "fin": "{% endif %}"
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "comp.",
+          "ac.",
+          "{% for comp in competences %}",
+          "{% if preuve_texte %}",
+          "{% if justification %}"
+        ]
+      },
+      {
+        "type": "ia",
+        "segment": true,
+        "regex": [
+          "(?<=</p>)\\{% endif %\\}"
+        ]
+      },
+      {
+        "type": "externe",
+        "texte": [
+          "canva.link"
+        ]
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "?:",
+          "owner.",
+          "|date("
+        ],
+        "regex": [
+          "\\)\\|trans",
+          "\\|trans\\("
+        ]
+      }
+    ],
+    "translations/messages.fr.yaml": [
+      {
+        "type": "ia",
+        "regex": [
+          "^colon:",
+          "^\\s+(analyse|justification|preuve_texte):",
+          "%\\w+%"
+        ]
+      }
+    ],
+    "translations/messages.en.yaml": [
+      {
+        "type": "ia",
+        "tout": true
+      }
+    ],
+    "config/routes.yaml": [
+      {
+        "type": "externe",
+        "tout": true
+      },
+      {
+        "type": "moi",
+        "debut": "prefix:",
+        "fin": "en:"
+      }
+    ],
+    "config/packages/framework.yaml": [
+      {
+        "type": "externe",
+        "tout": true
+      },
+      {
+        "type": "moi",
+        "texte": [
+          "default_locale",
+          "enabled_locales"
+        ]
+      }
+    ],
+    "config/packages/translation.yaml": [
+      {
+        "type": "externe",
+        "tout": true
+      },
+      {
+        "type": "moi",
+        "texte": [
+          "fallbacks"
+        ]
+      }
+    ],
+    "config/packages/twig.yaml": [
+      {
+        "type": "externe",
+        "tout": true
+      },
+      {
+        "type": "ia",
+        "texte": [
+          "globals:",
+          "owner:"
+        ]
+      },
+      {
+        "type": "moi",
+        "texte": [
+          "firstname:",
+          "lastname:",
+          "group:",
+          "email:"
+        ]
+      }
+    ],
+    "config/packages/form.yaml": [
+      {
+        "type": "externe",
+        "tout": true
+      }
+    ],
+    "composer.json": [
+      {
+        "type": "externe",
+        "tout": true
+      },
+      {
+        "type": "moi",
+        "texte": [
+          "\"symfony/translation\""
+        ]
+      }
+    ]
+  }
+}

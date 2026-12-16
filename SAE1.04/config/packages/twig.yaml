@@ -1,7 +1,13 @@
+# yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
-    form_themes:
-        - 'bootstrap_5_layout.html.twig'
+    form_themes: ['bootstrap_5_layout.html.twig']
+    globals:
+        owner:
+            firstname: 'Luc'
+            lastname: 'Bevan'
+            group: 'RT1 B1'
+            email: 'pro.luc.bevan@gmail.com'
 
 when@test:
     twig:

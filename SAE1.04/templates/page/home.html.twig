@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'home.title'|trans }} - {{ owner.firstname }} {{ owner.lastname }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <section class="mb-5">
+                <h1 class="display-4">{{ owner.firstname }} {{ owner.lastname }}</h1>
+                <p class="lead">{{ 'home.subtitle'|trans({'%group%': owner.group}) }}</p>
+                <p class="fs-5">{{ 'home.presentation'|trans }}</p>
+                <a href="{{ path('app_cv') }}" class="btn btn-light m-1">{{ 'home.btn_cv'|trans }}</a>
+                <a href="{{ path('app_portfolio') }}" class="btn btn-outline-light m-1">{{ 'home.btn_portfolio'|trans }}</a>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="h4 mb-0">{{ 'home.more_title'|trans }}</h2>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ 'home.more_text'|trans }}</p>
+                    <a href="{{ path('app_hobbies') }}" class="btn btn-primary">{{ 'home.more_btn'|trans }}</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

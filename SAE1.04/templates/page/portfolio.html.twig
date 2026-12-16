@@ -1,0 +1,126 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'portfolio.title'|trans }} - {{ owner.firstname }} {{ owner.lastname }}{% endblock %}
+
+{% set competences = [
+    { code: 'RT1', acs: [
+        { code: 'AC11.01', ressources: ['R1.04'], niveau: 2, images: [], lien: '' },
+        { code: 'AC11.02', ressources: ['R1.01b', 'R1.08', 'SAE1.01'], niveau: 4,
+          images: ['images/preuves/certificat-cisco-cybersecurite.jpg', 'images/preuves/trame-arp-decodee.png', 'images/preuves/scapy-paquet-icmp.png', 'images/preuves/wireshark-telnet.png', 'images/preuves/wireshark-ssh.png'],
+          lien: 'https://canva.link/fzbqkgnz68wqy6l' },
+        { code: 'AC11.03', ressources: ['R1.01b'], niveau: 3,
+          images: ['images/preuves/td2-ipconfig-all.png', 'images/preuves/packet-tracer-topologie.png', 'images/preuves/packet-tracer-pings.png', 'images/preuves/switch-show-vlan-brief.png', 'images/preuves/switch-interface-vlan3.png'], lien: '' },
+        { code: 'AC11.04', ressources: ['R1.01b', 'R1.08'], niveau: 3, images: ['images/preuves/linux-netplan.png'], lien: '' },
+        { code: 'AC11.05', ressources: ['R1.01b', 'SAE1.01'], niveau: 3,
+          images: ['images/preuves/td2-config-rigel.png', 'images/preuves/td2-reseau-station-serveur.png', 'images/preuves/packet-tracer-simulation-arp-icmp.png', 'images/preuves/arp-a-table.png', 'images/preuves/ping-request-timed-out.png'], lien: '' },
+        { code: 'AC11.06', ressources: ['R1.08'], niveau: 4, images: ['images/preuves/virtualbox-linux-server.png'], lien: '' },
+    ] },
+    { code: 'RT2', acs: [
+        { code: 'AC12.01', ressources: ['R1.04', 'SAE1.01'], niveau: 2, images: ['images/preuves/esp32-dht22-cablage.png', 'images/preuves/esp32-dht22-mesures.png'], lien: '' },
+        { code: 'AC12.02', ressources: ['R1.05', 'R1.13', 'R1.14'], niveau: 2, images: [], lien: '' },
+        { code: 'AC12.03', ressources: ['R1.05'], niveau: 2,
+          images: ['images/preuves/cablage-baie-vue-ensemble.jpg', 'images/preuves/cablage-panneau-brassage.jpg', 'images/preuves/cablage-switch-cisco.jpg', 'images/preuves/cablage-mesure-cableiq.jpg', 'images/preuves/cablage-resultats-1000base-t.jpg', 'images/preuves/cablage-schema-paires.jpg'], lien: '' },
+        { code: 'AC12.04', ressources: [], niveau: 0, images: [], lien: '' },
+        { code: 'AC12.05', ressources: ['R1.11', 'SAE1.01', 'SAE1.03'], niveau: 3, images: [], lien: 'https://canva.link/fzbqkgnz68wqy6l' },
+    ] },
+    { code: 'RT3', acs: [
+        { code: 'AC13.01', ressources: ['R1.07', 'R1.08'], niveau: 4, images: [], lien: '' },
+        { code: 'AC13.02', ressources: ['R1.07', 'R1.08'], niveau: 2, images: ['images/preuves/c-calculatrice-erreur.png', 'images/preuves/python-traceback-ical.png'], lien: '' },
+        { code: 'AC13.03', ressources: ['R1.07', 'R1.08'], niveau: 2, images: ['images/preuves/arduino-clavier-code.png'], lien: '' },
+        { code: 'AC13.04', ressources: ['R1.09', 'SAE1.04'], niveau: 4, images: ['images/preuves/packet-tracer-web-dns-fai.png', 'images/preuves/packet-tracer-page-web.png', 'images/preuves/page-html-css.png'], lien: '' },
+        { code: 'AC13.05', ressources: ['R1.07', 'SAE1.04'], niveau: 2, images: [], lien: '' },
+        { code: 'AC13.06', ressources: ['R1.15', 'SAE1.03'], niveau: 2, images: [], lien: '' },
+    ] },
+] %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-2">{{ 'portfolio.heading'|trans }}</h1>
+    <p class="lead mb-2">{{ 'portfolio.lead'|trans }}</p>
+
+    <div class="row justify-content-center mb-5">
+        <p class="col-lg-8 mb-0">{{ 'portfolio.intro'|trans }}</p>
+    </div>
+
+    {% set largeurs = ['', 'w-25', 'w-50', 'w-75', 'w-100'] %}
+    {% set a_completer = 'portfolio.to_complete'|trans %}
+
+    {% for comp in competences %}
+        <section class="card mb-4 text-start">
+            <div class="card-header">
+                <h2 class="h4 mb-0"><span class="badge bg-primary me-2">{{ comp.code }}</span>{{ ('competences.' ~ comp.code ~ '.titre')|trans }}</h2>
+                <p class="small mb-0 mt-1">{{ 'portfolio.level1'|trans }}{{ 'colon'|trans }} {{ ('competences.' ~ comp.code ~ '.niveau')|trans }}</p>
+
+                {% set notes = comp.acs|map(ac => ac.niveau)|filter(n => n > 0) %}
+                {% if notes is not empty %}
+                    {% set moyenne = notes|reduce((total, n) => total + n, 0) / notes|length %}
+                    <p class="mb-0 mt-2">
+                        <span class="badge bg-success">{{ 'portfolio.average'|trans }}{{ 'colon'|trans }} {{ app.request.locale == 'fr' ? moyenne|number_format(1, ',') : moyenne|number_format(1, '.') }} / 4</span>
+                        <span class="small ms-1">({{ 'portfolio.evaluated'|trans({'%count%': notes|length, '%total%': comp.acs|length}) }})</span>
+                    </p>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <div class="accordion" id="acc-{{ comp.code }}">
+                    {% for ac in comp.acs %}
+                        {% set id = ac.code|replace({'.': '-'}) %}
+                        {% set cle = 'competences.' ~ ac.code|replace({'.': '_'}) %}
+                        {% set preuve_titre = (cle ~ '.preuve_titre')|trans %}
+                        {% set preuve_texte = (cle ~ '.preuve_texte')|trans %}
+                        {% set justification = (cle ~ '.justification')|trans %}
+                        {% set analyse = (cle ~ '.analyse')|trans %}
+                        <div class="accordion-item">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#{{ id }}">
+                                    <strong class="me-2">{{ ac.code }}</strong> {{ (cle ~ '.titre')|trans }}
+                                </button>
+                            </h3>
+                            <div id="{{ id }}" class="accordion-collapse collapse" data-bs-parent="#acc-{{ comp.code }}">
+                                <div class="accordion-body">
+
+                                    <p class="mb-2"><strong>{{ 'portfolio.resources'|trans }}{{ 'colon'|trans }}</strong>
+                                        {% for r in ac.ressources %}
+                                            <span class="badge bg-info">{{ r }}</span>
+                                        {% else %}
+                                            <span class="text-body-secondary">{{ a_completer }}</span>
+                                        {% endfor %}
+                                    </p>
+
+                                    {% if ac.niveau > 0 %}
+                                        <p class="mb-1"><strong>{{ 'portfolio.self_eval'|trans }}{{ 'colon'|trans }}</strong> {{ ac.niveau }} / 4</p>
+                                        <div class="progress mb-2" role="progressbar" aria-valuenow="{{ ac.niveau }}" aria-valuemin="0" aria-valuemax="4">
+                                            <div class="progress-bar {{ largeurs[ac.niveau] }}"></div>
+                                        </div>
+                                        {% if justification %}<p class="small mb-3">{{ justification }}</p>{% endif %}
+                                    {% else %}
+                                        <p class="mb-3"><strong>{{ 'portfolio.self_eval'|trans }}{{ 'colon'|trans }}</strong> <span class="text-body-secondary">{{ 'portfolio.not_evaluated'|trans }}</span></p>
+                                    {% endif %}
+
+                                    <p class="mb-1"><strong>{{ 'portfolio.proof'|trans }}{{ 'colon'|trans }}</strong> {{ preuve_titre ?: a_completer }}</p>
+                                    {% if preuve_texte %}<p class="mb-2">{{ preuve_texte }}</p>{% endif %}
+                                    {% if ac.images is not empty %}
+                                        <div class="row g-2 mb-2">
+                                            {% for image in ac.images %}
+                                                <div class="col-6 col-md-4">
+                                                    <a href="/{{ image }}" target="_blank">
+                                                        <img src="/{{ image }}" class="img-fluid img-thumbnail" alt="{{ preuve_titre }}">
+                                                    </a>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    {% if ac.lien %}
+                                        <p><a href="{{ ac.lien }}" class="btn btn-sm btn-outline-light" target="_blank" rel="noopener">{{ 'portfolio.see_online'|trans }}</a></p>
+                                    {% endif %}
+
+                                    <p class="mb-0 mt-3"><strong>{{ 'portfolio.analysis'|trans }}{{ 'colon'|trans }}</strong> {{ analyse ?: a_completer }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}

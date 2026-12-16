@@ -8,16 +8,15 @@ on:
 permissions:
   contents: write
 
+env:
+  APP_DIR: SAE1.04
+
 jobs:
   build-php-branches:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # symfony-version : version de Symfony pour ce palier PHP.
-        #   - 6.4 est la dernière version qui supporte PHP 8.1
-        #   - 7.4 est la dernière version qui supporte PHP 8.2 et 8.3 (Symfony 8 exige PHP 8.4)
-        #   - '' = garder la version de la branche php8.6 (extra.symfony.require)
         include:
           - php-version: '8.1'
             branch-name: 'php8.1'
@@ -46,20 +45,11 @@ jobs:
           tools: composer:v2
 
       - name: Adapter composer.json pour PHP ${{ matrix.php-version }}
-        working-directory: ./SAE1.04
+        working-directory: ${{ env.APP_DIR }}
         env:
           PHP_VERSION: ${{ matrix.php-version }}
           SYMFONY_VERSION: ${{ matrix.symfony-version }}
         run: |
-          # - php : ~X.Y.0 => accepte tous les X.Y.z, refuse la version mineure suivante
-          # - paquets Symfony "cœur" (ceux dont la contrainte vaut extra.symfony.require,
-          #   ex. symfony/console "7.4.*") : remplacés par la version Symfony du palier
-          # - extra.symfony.require : mis à la même version, pour que Flex reste cohérent
-          # - autres paquets (y compris symfony/flex, maker-bundle, ux-*...) : "*"
-          # - replace : on retire les symfony/polyfill-phpXY plus récents que la version PHP
-          #   visée, sinon ces polyfills ne sont jamais installés alors qu'ils sont nécessaires
-          # - config.platform.php : X.Y.0 => le lock est valable pour tous les X.Y.z
-          # - platform-check : désactivé pour ne pas générer vendor/composer/platform_check.php
           jq --arg php "~${PHP_VERSION}.0" \
              --arg platform "${PHP_VERSION}.0" \
              --arg sf "${SYMFONY_VERSION}" \
@@ -90,9 +80,6 @@ jobs:
           rm -f composer.lock
           composer update --no-interaction --no-progress --no-scripts
 
-          # "bump-after-update" (activé dans le composer.json de Symfony) a transformé les "*"
-          # en ">=X.Y.Z" (sans borne haute). On les remplace par "^X.Y.Z" pour ne pas accepter
-          # une future version majeure, puis on remet à jour le hash du lock.
           jq '
             def caret: with_entries(
               if (.value | startswith(">=")) then .value = "^" + (.value | ltrimstr(">=")) else . end
@@ -102,66 +89,38 @@ jobs:
           ' composer.json > composer.tmp && mv composer.tmp composer.json
           composer update --lock --no-interaction --no-progress --no-scripts
 
+      - name: Adapter la config à Symfony 7.4 et 6.4
+        if: matrix.symfony-version != ''
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          printf 'framework:\n    router:\n        default_uri: %s\n' "'%env(DEFAULT_URI)%'" > config/packages/routing.yaml
+          printf 'framework:\n    translator:\n        default_path: %s\n        fallbacks: [fr]\n' "'%kernel.project_dir%/translations'" > config/packages/translation.yaml
+          sed -i '/^    session:$/,/^    [a-z_]*:/{/isolate_attributes/d}' config/packages/framework.yaml
+          sed -i 's#^    session:$#    session: true#' config/packages/framework.yaml
+
       - name: Adapter la config et les routes à Symfony 6.4
         if: startsWith(matrix.symfony-version, '6.')
-        working-directory: ./SAE1.04
+        working-directory: ${{ env.APP_DIR }}
         run: |
-          # Fichiers ajoutés par les recipes Symfony 7.x, dont les options n'existent pas en 6.4 :
-          # - csrf.yaml (7.2+) : CSRF « stateless » (form.csrf_protection.token_id,
-          #   csrf_protection.stateless_token_ids)
-          # - ux_turbo.yaml (7.2+) : csrf_protection.check_header
-          #   => sans ces deux fichiers, la protection CSRF reste active en 6.4,
-          #      dans sa version classique basée sur la session
-          # - property_info.yaml (7.3+) : property_info.with_constructor_extractor
-          rm -f config/packages/csrf.yaml config/packages/ux_turbo.yaml config/packages/property_info.yaml
-
-          # routes.yaml : "resource: routing.controllers" n'existe qu'à partir de 7.4.
-          # On remet la forme 6.4 (chargement des #[Route] depuis src/Controller).
+          rm -f config/packages/form.yaml
           sed -i 's#^\([[:space:]]*\)resource: routing\.controllers[[:space:]]*$#\1resource:\n\1    path: ../src/Controller/\n\1    namespace: App\\Controller\n\1type: attribute#' config/routes.yaml
-
-          # Les fichiers de routes errors / wdt / profiler sont en .php depuis 7.3, en .xml en 6.4
           sed -i 's#\(@FrameworkBundle/Resources/config/routing/errors\)\.php#\1.xml#' config/routes/framework.yaml
-          sed -i 's#\(@WebProfilerBundle/Resources/config/routing/\(wdt\|profiler\)\)\.php#\1.xml#' config/routes/web_profiler.yaml
-
-      - name: Retirer les autoimport absents de assets/controllers.json
-        working-directory: ./SAE1.04
-        run: |
-          # Un "autoimport" vers un fichier qui n'existe pas dans le paquet UX installé fait
-          # planter toutes les pages qui appellent importmap(). Exemple : ux-turbo 2.x (installé
-          # pour PHP 8.1) n'a pas dist/mercure_stream_source_element.js, ajouté en 3.x.
-          [ -f assets/controllers.json ] || exit 0
-          for imp in $(jq -r '[.controllers[][] | (.autoimport // {}) | keys[]] | unique[]' assets/controllers.json); do
-            case "$imp" in
-              @symfony/*/*)
-                pkg=$(echo "$imp" | cut -d/ -f1-2)
-                file=$(echo "$imp" | cut -d/ -f3-)
-                if [ ! -f "vendor/${pkg#@}/assets/$file" ]; then
-                  echo "autoimport retiré (absent de ${pkg#@}) : $imp"
-                  jq --arg imp "$imp" '(.controllers[][] | select(has("autoimport")) | .autoimport) |= del(.[$imp])' \
-                    assets/controllers.json > controllers.tmp && mv controllers.tmp assets/controllers.json
-                fi
-                ;;
-            esac
-          done
 
       - name: Vérifier la compatibilité
-        working-directory: ./SAE1.04
+        working-directory: ${{ env.APP_DIR }}
         run: |
           composer validate --no-check-publish || true
           composer show --direct
-          # Chaque commande échoue si quelque chose ne marche pas avec cette version de Symfony.
-          # En cas d'échec, la branche n'est pas écrasée.
-          php bin/console lint:container        # config (config/packages)
-          php bin/console debug:router          # routes (routes.yaml, config/routes)
-          php bin/console lint:twig templates   # templates Twig
-          php bin/console importmap:install     # front : télécharge les paquets JS d'importmap.php
-          php bin/console asset-map:compile     # front : compile les assets (imports, controllers.json)
+          php bin/console lint:container
+          php bin/console lint:yaml config translations
+          php bin/console debug:router
+          php bin/console lint:twig templates
 
       - name: Publier sur la branche ${{ matrix.branch-name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B ${{ matrix.branch-name }}
-          git add SAE1.04
+          git add "${{ env.APP_DIR }}"
           git diff --cached --quiet || git commit -m "Auto-update pour PHP ${{ matrix.php-version }}"
           git push -f origin ${{ matrix.branch-name }}

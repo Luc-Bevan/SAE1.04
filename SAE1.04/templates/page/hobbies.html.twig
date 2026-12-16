@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'hobbies.title'|trans }} - {{ owner.firstname }} {{ owner.lastname }}{% endblock %}
+
+{% set hobbies = [
+    { cle: 'hackcess', image: 'images/loisirs/hackcess.png' },
+    { cle: 'rcc', image: 'images/loisirs/rcc27.png' },
+    { cle: 'rootme', image: 'images/loisirs/root-me-ftp.png' },
+    { cle: 'modelisation', image: 'images/loisirs/modelisation-3d-inventor.png' },
+] %}
+
+{% block body %}
+<div class="container py-5">
+    <h1 class="mb-2">{{ 'hobbies.heading'|trans }}</h1>
+    <p class="lead mb-5">{{ 'hobbies.lead'|trans }}</p>
+
+    <div class="row g-4">
+        {% for hobby in hobbies %}
+            {% set titre = ('hobbies.' ~ hobby.cle ~ '.title')|trans %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100">
+                    <div class="ratio ratio-4x3">
+                        {% if hobby.image %}
+                            <img src="/{{ hobby.image }}" class="card-img-top object-fit-cover" alt="{{ titre }}">
+                        {% else %}
+                            <div class="d-flex align-items-center justify-content-center bg-secondary bg-opacity-25 small">{{ 'hobbies.photo_missing'|trans }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h2 class="h5 card-title">{{ titre }}</h2>
+                        <p class="card-text">{{ ('hobbies.' ~ hobby.cle ~ '.text')|trans }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="{{ path('app_home') }}" class="btn btn-secondary mt-5">{{ 'hobbies.back'|trans }}</a>
+</div>
+{% endblock %}

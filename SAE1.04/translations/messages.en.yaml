@@ -1,0 +1,264 @@
+colon: ':'
+
+nav:
+    home: 'Home'
+    hobbies: 'Hobbies'
+    cv: 'Resume'
+    portfolio: 'Portfolio'
+    inscription: 'Sign up'
+    switch: 'Français'
+    switch_title: 'View the site in French'
+
+footer:
+    rights: 'All rights reserved.'
+    licence: 'Content under a Creative Commons BY-NC-ND 4.0 licence: no copying or changes without permission.'
+    licence_alt: 'Creative Commons BY-NC-ND licence'
+    credits: 'Images: personal photos and screenshots, visuals of the Hackcess association. Site built with Symfony and Bootswatch.'
+
+home:
+    title: 'Home'
+    subtitle: '1st year student - BUT Networks & Telecommunications - TP group %group%'
+    presentation: 'I study at the IUT of Roanne and I am mostly interested in networks and cybersecurity: I take part in the Hackcess association and I train on Root-Me challenges.'
+    btn_cv: 'My resume'
+    btn_portfolio: 'My skills portfolio'
+    more_title: 'Learn more about me'
+    more_text: 'Want to know more about me? Discover my hobbies, my passions and my projects.'
+    more_btn: 'Learn more'
+
+hobbies:
+    title: 'My hobbies'
+    heading: 'My hobbies & passions'
+    lead: 'What I love doing outside of school.'
+    photo_missing: 'Photo to add'
+    back: 'Back to home'
+    hackcess:
+        title: 'Hackcess association'
+        text: 'I take part in Hackcess, a cybersecurity association. We talk about IT security and we prepare events.'
+    rcc:
+        title: 'Roanne Cyber Challenge (RCC''27)'
+        text: 'I help prepare RCC''27, the cybersecurity challenge organised by Hackcess. I made thank-you visuals for the partners with Canva.'
+    rootme:
+        title: 'Root-Me challenges'
+        text: 'I train on Root-Me: network capture analysis (FTP authentication, Telnet) and hash cracking. It goes well with the network labs at school.'
+    modelisation:
+        title: '3D modelling'
+        text: 'I model parts in 3D with Autodesk Inventor Professional 2027: sketches, extrusions, work planes, circular patterns, mirrors and fillets.'
+
+cv:
+    title: 'Resume'
+    dream_job: 'Penetration tester'
+    intro: 'Networks and Telecommunications student (BUT) in Roanne, group %group%'
+    availability: 'Available at weekends, in the evenings and on Thursday afternoons'
+    education: 'Education'
+    but_date: 'Since Sept. 2025'
+    but_title: 'BUT Networks and Telecommunications'
+    but_place: 'IUT of Roanne'
+    certif_date: 'Sept. 2026'
+    certif_title: 'Cisco certificate: Introduction to Cybersecurity'
+    certif_place: 'Cisco Networking Academy, with the IUT of Roanne'
+    bac_date: 'Sept. 2021 - June 2025'
+    bac_title: 'French baccalaureate (general and technological)'
+    experience: 'Work experience'
+    job1_date: 'Summer 2025 and 2026'
+    job1_title: 'Worker'
+    job1_place: 'Charcuterie Claude Souvignet - Tence'
+    job1_text: 'Production and customer service, update of the company website.'
+    job2_date: 'Summer 2024'
+    job2_title: 'Cabinetmaker worker'
+    job2_place: 'Ott-Système - Tence'
+    job2_text: 'Help with the design of wooden beds, customer service, exhibitions.'
+    job3_date: '2020'
+    job3_title: 'Intern'
+    job3_place: 'Électroménager Delolme'
+    job3_text: 'Customer service, assistant for home repairs.'
+    skills: 'Skills'
+    tech: 'IT and networks'
+    tech1: 'Local networks: IPv4 addressing, VLANs, Cisco switches'
+    tech2: 'Cisco Packet Tracer, Wireshark, Scapy'
+    tech3: 'Linux (Ubuntu Server, netplan), VirtualBox'
+    tech4: 'Copper cabling and tests with a Fluke CableIQ'
+    tech5: 'Python, C, Arduino / ESP32'
+    tech6: 'HTML, CSS, Symfony, Twig, Bootstrap'
+    know_how: 'Know-how'
+    know_how1: 'Customer service'
+    know_how2: 'Shelf stocking'
+    know_how3: 'Advanced electronics'
+    soft: 'Soft skills'
+    soft1: 'Sociable, communication, listening'
+    soft2: 'Empathy, team spirit'
+    soft3: 'Adaptability, ethics'
+    other: 'Other'
+    other1: 'Driving licence (B)'
+    other2: 'Bilingual English - French'
+    keep: 'Want to keep my resume?'
+    download: 'Download (PDF or Word)'
+
+inscription:
+    title: 'Sign up'
+    lead: 'Sign up to download my resume as a PDF or Word file.'
+    registered_as: 'You are signed up as'
+    download_pdf: 'Download my resume (PDF)'
+    download_word: 'Download my resume (Word)'
+    pdf_note: 'The PDF is in French. The Word file is in the language of the site.'
+    privacy: 'No data is stored: your sign-up is only kept during your visit.'
+
+form:
+    nom: 'Last name'
+    prenom: 'First name'
+    email: 'Email address'
+    entreprise: 'Company (optional)'
+    submit: 'Sign up'
+    nom_vide: 'The last name is required.'
+    prenom_vide: 'The first name is required.'
+    email_vide: 'The email is required.'
+    email_invalide: 'The email is not valid.'
+
+flash:
+    thanks: 'Thank you %prenom%, you can now download my resume.'
+    register_first: 'Sign up to download my resume.'
+
+portfolio:
+    title: 'E-portfolio'
+    heading: 'My skills E-portfolio'
+    lead: 'BUT Networks and Telecommunications - 1st year'
+    intro: 'For each critical learning outcome, I show the courses and projects where I worked on it, my self-assessment (from 1 to 4), a proof of what I did and my reflective analysis.'
+    level1: 'Level 1'
+    average: 'Average self-assessment'
+    evaluated: '%count% outcomes assessed out of %total%'
+    resources: 'Courses / projects'
+    to_complete: 'To be completed'
+    self_eval: 'Self-assessment'
+    not_evaluated: 'not assessed yet'
+    proof: 'Proof'
+    see_online: 'See the proof online'
+    analysis: 'Reflective analysis'
+
+competences:
+    RT1:
+        titre: 'Administer networks and the Internet'
+        niveau: 'Assist the network administrator'
+    RT2:
+        titre: 'Connect companies and users'
+        niveau: 'Discover transmissions and VoIP'
+    RT3:
+        titre: 'Create IT tools and applications for Networks & Telecoms'
+        niveau: 'Join an IT department'
+
+    AC11_01:
+        titre: 'Master the basic laws of electricity in order to work on network and telecommunication equipment'
+        justification: 'I learned the basics in R1.04 (measurements, laws of electricity), but my multiple-choice test results are average: I still need to strengthen them.'
+        preuve_titre: 'Lab 1 R1.04: measuring DC voltages and currents'
+        preuve_texte: 'First use of the measuring equipment (ALS 6MC power supply, FI 2803 MT multimeter): connecting a voltmeter and an ammeter, setting a power supply to 13.5 V / 0.5 A, measuring the outputs of the power supply, resistor colour code and building a voltage divider on a breadboard. In tutorials, study of electrical risks (direct and indirect contact, PoE).'
+        analyse: 'This lab taught me how to connect a voltmeter (in parallel) and an ammeter (in series) correctly, and how to read the colour code of a resistor. My results in R1.04 are still average: I need to review the basic laws (Ohm''s law, voltage divider) with regular exercises. The part on electrical risks made me understand why the power must be cut before working on equipment.'
+
+    AC11_02:
+        titre: 'Understand the architecture and foundations of digital systems, the principles of information coding, communications and the Internet'
+        justification: 'Cisco certificate obtained and very good results in SAE1.01 and R1.01 (binary coding, addressing, TCP).'
+        preuve_titre: 'Cisco Networking Academy certificate: Introduction to Cybersecurity (9 September 2026)'
+        preuve_texte: 'Cisco Networking Academy offers an online course on the basics of cybersecurity, in particular prevention. During SAE1.01, I followed this course and passed the final test to get the certificate. We then put the key ideas on one slide and presented it orally as a group. In labs, I also decoded an ARP frame field by field, built an IP / ICMP packet with Scapy, and compared a Telnet session (clear text) and an SSH session (encrypted) in Wireshark.'
+        analyse: 'This project updated my knowledge of some current cybersecurity standards. It also helped me work in a group and practise speaking in public. In the future, taking this certificate again regularly could be useful to stay up to date. Comparing Telnet and SSH in Wireshark showed me in practice why an encrypted protocol is essential: with Telnet, the password can be read directly in the capture.'
+
+    AC11_03:
+        titre: 'Configure the basic functions of a local network'
+        justification: 'Very good results in R1.01 on addressing and IP configuration. R1.03 (active equipment) is not assessed yet.'
+        preuve_titre: 'Tutorial 1 R1.01b: IPv4 addressing'
+        preuve_texte: 'Binary / decimal conversions, address classes A, B, C, calculating the network address with the default mask, and checking which addresses a host can use (network address, broadcast, loopback 127.x.x.x, reserved addresses). Calculating the number of possible networks and hosts per class (2^n - 2). In tutorial 2, reading a configuration with ipconfig /all: DHCP on or off, MAC address, IP address, gateway, DNS and DHCP servers. In Packet Tracer, building a network of 4 PCs around a 2960 switch, static addressing in 10.0.0.0/8 and ping tests. On a Cisco switch, creating VLANs (show vlan brief) and addressing the VLAN 3 interface.'
+        analyse: 'Moving from theory (IPv4 addressing in tutorials) to practice in Packet Tracer, then on a real Cisco switch, helped me understand what masks and VLANs are for. I am comfortable with addressing, but I still need to remember the Cisco commands (configuration modes, interfaces, VLANs) without looking at my notes. The R1.03 course will help me go further with active equipment.'
+
+    AC11_04:
+        titre: 'Master the roles and basic principles of operating systems in order to use them to configure and administer networks and services'
+        justification: 'Good results in R1.08 on Linux, but my lab exam shows that I need to become more independent.'
+        preuve_titre: 'Lab 2 R1.08: Linux commands and package management'
+        preuve_texte: 'Working with files on the Linux command line: wildcards (ls /usr/include/[abc]*.h), copying and deleting (cp -r, rm -r, rmdir), searching with find (by name, size, date, with -exec). Package management with apt (update, upgrade, install, autoremove, clean) and reading the network configuration with ip a. On an Ubuntu Server VM, configuration of two network interfaces in the netplan file (one with DHCP, one with a static address).'
+        analyse: 'I became more comfortable with the Linux terminal and package management, and configuring netplan showed me how a system manages its network interfaces. My lab exam showed me that I lose time when I do not have my notes. So I will do the labs again on my own on my virtual machine to remember the commands and their options.'
+
+    AC11_05:
+        titre: 'Identify faults in a local network'
+        justification: 'I can find a configuration error (address, mask, gateway) in tutorials. I still need practice on a real faulty network.'
+        preuve_titre: 'Tutorial 2 R1.01b: checking connectivity and configuration'
+        preuve_texte: 'Analysis of ipconfig /all results to find the configuration errors of a computer (server address with a byte at 260, mask that does not match the class). Reading a routing table (route print) to explain why a computer cannot reach a remote server: the gateway is set to a broadcast address. In Packet Tracer, watching the ARP then ICMP exchanges in simulation mode, reading the ARP table (arp -a, arp -d) and analysing a ping where the first request fails (Request timed out).'
+        analyse: 'I learned a method to look for a fault: first check the configuration of the computer (address, mask, gateway), then connectivity with ping, then the ARP table and the routing table. The simulation mode of Packet Tracer showed me why the first ping can fail: the computer must first find the MAC address with ARP. I still need practice on a real faulty network, where the error is not given in the exercise.'
+
+    AC11_06:
+        titre: 'Install a client computer and explain the procedure used'
+        justification: 'Successful installation and configuration of a Linux VM, with excellent results in R1.08 (homework, Gameshell, lab test).'
+        preuve_titre: 'Tutorials 1 and 2 R1.08: installing and configuring a Linux virtual machine'
+        preuve_texte: 'Installation of a Linux VM (GNOME) in VirtualBox, system update (apt update then apt upgrade), installation of the VirtualBox Guest Additions, mounting a folder shared with the host machine (mount -t vboxsf) and installing GNOME Shell extensions. Procedure written down command by command in my notes. I also created an Ubuntu Server VM (linux_server) with two network cards.'
+        analyse: 'This is the outcome where I feel the most independent: I can do the installation again and explain it, because I wrote it down command by command. Creating a second VM (Ubuntu Server with two network cards) showed me the difference between a client computer with a graphical interface and a server. To progress, I want to install other systems, for example Windows Server.'
+
+    AC12_01:
+        titre: 'Measure and analyse signals'
+        justification: 'I learned to use the measuring devices in R1.04, but my results are average and R1.13 is not assessed yet.'
+        preuve_titre: 'Lab 1 R1.04: using measuring devices'
+        preuve_texte: 'Identification and use of the four lab devices: ALS 6MC power supply, FI 2803 MT multimeter, low-frequency signal generator and Tektronix TDS 2012B oscilloscope. Measuring the voltages of the different outputs of the power supply and plotting the U = f(I) characteristic. I also wired a DHT22 sensor to an ESP32 and recorded humidity and temperature measurements.'
+        analyse: 'I discovered the lab devices, in particular the oscilloscope and the signal generator, which I had never used. The ESP32 build with a DHT22 sensor showed me that you can also measure with a sensor and a microcontroller, then read the values remotely. My results are average: I need to practise setting up the oscilloscope (ranges, time base) faster.'
+
+    AC12_02:
+        titre: 'Characterise basic transmission systems and discover the mathematical modelling of how they work'
+        justification: 'Basic knowledge of transmission media in R1.05, average results. Signal and transmission maths (R1.13, R1.14) are not assessed yet.'
+        preuve_titre: 'Tutorial 1 R1.05: copper / optical fibre comparison'
+        preuve_texte: 'Comparison of the two media (principle, FDM / WDM multiplexing, attenuation, sensitivity to interference), losses in dB (about 0.3 dB/km for fibre, less than 0.04 dB per splice, about 0.3 dB per connector), propagation speed (about 200,000 km/s) and test wavelengths (1310 and 1550 nm). In R1.14, trigonometry (radians, cos and sin) used to model signals.'
+        analyse: 'This tutorial made me understand why fibre replaces copper over long distances: lower attenuation and no sensitivity to interference. Calculating losses in dB is still difficult for me, so I need to do more link budget exercises. The signal maths courses (R1.13, R1.14) should help me model transmissions better.'
+
+    AC12_03:
+        titre: 'Deploy transmission media'
+        justification: 'Optical fibre lab in R1.05 with average results: I need to do the procedure again to be independent.'
+        preuve_titre: 'R1.05: copper cabling and optical fibre splicing'
+        preuve_texte: 'Copper cabling lab (photos): connecting two Legrand wall sockets (A2 and RE2) to the patch panel of the rack, patching to a Cisco Catalyst 2950 switch, then validation with a Fluke CableIQ tester (correct wire map, 4 pairs between 8.4 and 8.7 m, link qualified for 1000BASE-T). Fibre lab: connecting a fibre to an SC-APC pigtail (stripping 3 cm, cleaning with isopropyl alcohol, cleaving, fusion splicing, target loss under 0.04 dB).'
+        analyse: 'The copper cabling lab let me follow the whole chain: wall socket, patch panel, switch, then validation with the tester. The CableIQ result (correct pairs, 1000BASE-T link) showed me that cabling is always validated by a measurement, not only by looking at it. Fibre splicing needs more precision: I need to do the procedure again to be independent.'
+
+    AC12_04:
+        titre: 'Connect VoIP systems'
+        justification: ''
+        preuve_titre: ''
+        preuve_texte: ''
+        analyse: 'I have not worked on IP telephony yet this semester. I will complete this outcome when we study it in class.'
+
+    AC12_05:
+        titre: 'Communicate with a third party (customer, colleague...) and adapt one''s speech and language to the listener'
+        justification: 'Very successful SAE1.01 presentation and role of deputy class representative. English (R1.10) is not assessed yet.'
+        preuve_titre: 'SAE1.01: group oral presentation on cybersecurity'
+        preuve_texte: 'After the Cisco certificate, we summarised the key ideas of cybersecurity on one slide, then presented it orally as a group. In R1.11, work on the purpose of a visual (inform, convince, warn, explain...), the choice of fonts and the layout.'
+        analyse: 'The SAE1.01 presentation taught me to sum up a technical subject in a few clear ideas for an audience. My role as deputy class representative also leads me to talk with teachers and other students, adapting what I say to each of them. I now want to work on my technical English, to present my work in both languages, as on this website.'
+
+    AC13_01:
+        titre: 'Use a computer system and its tools'
+        justification: 'Very comfortable with the terminal and the tools (Gameshell, R1.08). I take my notes in Obsidian, backed up with Git.'
+        preuve_titre: 'R1.08: Linux terminal, virtual machines and Git'
+        preuve_texte: 'Command-line work on Linux during the R1.08 labs and the Gameshell, managing several virtual machines in VirtualBox (GNOME client and Ubuntu Server). I take my course notes in Obsidian, with an automatic backup by Git.'
+        analyse: 'I am comfortable with the terminal and the tools, thanks to the Gameshell and the R1.08 labs. Taking my notes in Obsidian with a Git backup makes me organise my files well and protects me against data loss. I now want to automate more repetitive tasks with scripts.'
+
+    AC13_02:
+        titre: 'Read, run, fix and change a program'
+        justification: 'I read and fix simple Python programs in tutorials, but R1.07 is not assessed yet.'
+        preuve_titre: 'Tutorial 1 R1.07: reading and fixing Python programs'
+        preuve_texte: 'Running programs step by step with Python Tutor and fixing functions, for example a function that printed its result instead of returning it. Reading error messages at run time: C program not compiled (calculatrice.exe not found) and a Python FileNotFoundError in the iCalendar tutorial.'
+        analyse: 'I learned to read an error message instead of changing the code at random: the FileNotFoundError came from a wrong file path, and the error on calculatrice.exe came from a C program that was not compiled yet. Python Tutor helped me follow the execution line by line. I still need to improve my algorithm skills before the R1.07 assessment.'
+
+    AC13_03:
+        titre: 'Translate an algorithm into a given language and for a given environment'
+        justification: 'I write simple Python functions with specifications, but R1.07 is not assessed yet.'
+        preuve_titre: 'R1.07 and labs: one algorithm in Python, C and on Arduino'
+        preuve_texte: 'Translating algorithms into typed Python functions, with a docstring that describes the outputs and post-conditions. A calculator program in C, and an Arduino program that reads a matrix keypad and shows the key on an OLED screen, with a watchdog that restarts the board if it freezes.'
+        analyse: 'Writing the same kind of algorithm in Python, in C and for Arduino showed me that the logic stays the same, but each environment has its own constraints: types, compilation, hardware. Specifying a function before coding it (types, docstring) helps me avoid errors. I need to practise on longer algorithms.'
+
+    AC13_04:
+        titre: 'Know the architecture and technologies of a website'
+        justification: 'Very good results in R1.09 (HTML/CSS quiz and lab test) and this website built with Symfony.'
+        preuve_titre: 'This E-portfolio website, built with Symfony and Bootstrap'
+        preuve_texte: 'In R1.09: client-server model, role of DNS, HTTP request, parts of a URL (protocol, domain, port, path) and inspecting the code of a page. In SAE1.04: this website, with Symfony routes and a controller, Twig templates that extend a common layout, the Bootswatch Quartz theme and an English version (Translation component). In Packet Tracer, setting up a web server and a DNS server (www.tpreseau.fr), then opening the page from a PC. An HTML / CSS page inspected with the developer tools.'
+        analyse: 'Building this website with Symfony made me understand the role of each part: routes, controller, Twig templates and translation files. The Packet Tracer lab with a web server and a DNS server showed me what happens on the network when you type an address. I now want to learn how to put a website online on a real server.'
+
+    AC13_05:
+        titre: 'Choose the data management methods suited to the tool being developed and justify the choices'
+        justification: 'I made a justified choice for this website (session instead of a database), but R1.07 and SAE1.05 are not assessed yet.'
+        preuve_titre: 'SAE1.04: sign-up form without a database'
+        preuve_texte: 'The sign-up form of this website stores nothing in a database: the sign-up is kept in the visitor''s session, only during the visit. This is enough to unlock the resume download, and it avoids storing personal data. The resume PDF is stored outside the public folder, so that nobody can download it without signing up.'
+        analyse: 'For this website, I chose not to use a database: the session is enough for the form and avoids storing personal data. This choice made me think about GDPR and security, for example by storing the resume outside the public folder. For a bigger project, I will need to learn how to design a real database.'
+
+    AC13_06:
+        titre: 'Fit into an environment suited to development and teamwork'
+        justification: 'Teamwork in R1.15 and use of Git, but project management is not assessed yet.'
+        preuve_titre: 'R1.15: teamwork and project management'
+        preuve_texte: 'Tutorial 2: sharing out roles in the team (leader, timekeeper, secretary, spokesperson), task schedule with durations, predecessors and owners, and RACI matrix. Tutorial 3 ("Forum R&T Connect" case): review at D-7 (84 % of the budget committed, expected overrun of 8 %), dashboard with 5 indicators, corrective actions and flash report.'
+        analyse: 'The R1.15 tutorials showed me that a project goes better when everyone has a clear role and the schedule is followed. The Forum R&T Connect case taught me to spot a budget overrun early thanks to indicators. I now want to use Git in group projects, not only for my notes.'
