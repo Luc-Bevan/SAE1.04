@@ -51,7 +51,7 @@ jobs:
           SYMFONY_VERSION: ${{ matrix.symfony-version }}
         run: |
           jq --arg php "~${PHP_VERSION}.0" \
-             --arg platform "${PHP_VERSION}.0" \
+             --arg platform "${PHP_VERSION}.99" \
              --arg sf "${SYMFONY_VERSION}" \
              --argjson pv "${PHP_VERSION/./}" '
             def adapt($old; $target):
