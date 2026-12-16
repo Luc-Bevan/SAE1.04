@@ -430,6 +430,12 @@
           "\"symfony/translation\""
         ]
       }
+    ],
+    ".github/workflows/sync-php-versions.yml": [
+      {
+        "type": "ia",
+        "tout": true
+      }
     ]
   }
 }
