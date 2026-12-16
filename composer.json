@@ -1,6 +1,0 @@
-{
-    "require": {
-        "monolog/monolog": "^3.13",
-        "php": ">=8.1"
-    }
-}

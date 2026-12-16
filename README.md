@@ -50,7 +50,7 @@ php -S 127.0.0.1:8000 -t public
 
 Puis allez sur http://127.0.0.1:8000
 
-Important : le site est dans le dossier `SAE1.04/`, pas à la racine. Le `composer.json` et le `vendor/` qui sont à la racine viennent d'une ancienne version, il ne faut pas faire `composer install` à cet endroit-là.
+Important : le site est dans le dossier `SAE1.04/`, pas à la racine. C'est dans ce dossier qu'il faut faire `composer install`.
 
 ## Où sont les choses
 
